@@ -1,0 +1,1022 @@
+[
+  {
+    "questions": [
+      "这个门户是什么",
+      "Samuel Portal 是什么",
+      "samuelcheston.com 是什么",
+      "这里是做什么的",
+      "这个网站是干什么的",
+      "What is this portal",
+      "What is Samuel Portal"
+    ],
+    "answer": "samuelcheston.com 是 Samuel 的个人作品门户，主页就是一个问答聊天窗口：你用中文或英文提问，它基于自己维护的项目资料库回答。想直接翻项目清单去经典版门户 https://classic.samuelcheston.com/projects 。它是作品集，不是客服渠道。"
+  },
+  {
+    "questions": [
+      "官网地址",
+      "官网地址是什么",
+      "官网在哪",
+      "门户地址",
+      "门户地址是什么",
+      "门户在哪",
+      "你们的网站是什么",
+      "What is the website",
+      "Where is the website",
+      "Where is Samuel Portal",
+      "Samuel Portal 网址",
+      "Samuel Portal 官网",
+      "Portal URL"
+    ],
+    "answer": "门户主页（可直接提问）：https://samuelcheston.com\n经典版项目档案：https://classic.samuelcheston.com\nMatchCore 产品站：https://mcnb.dev\nArmorial 账号站：https://auth.mcnb.dev\n文档 Wiki：https://wiki.mcnb.dev"
+  },
+  {
+    "questions": [
+      "经典版门户是什么",
+      "classic 站是什么",
+      "classic.samuelcheston.com 是什么",
+      "传统版门户是什么",
+      "项目档案入口在哪",
+      "Where is the classic portal"
+    ],
+    "answer": "经典版门户就是上一代静态站点，纯英文，只有首页、/projects 项目档案和 /about 三页，地址 https://classic.samuelcheston.com 。聊天问答在新站 https://samuelcheston.com 。"
+  },
+  {
+    "questions": [
+      "两个门户有什么区别",
+      "samuelcheston.com 和 classic.samuelcheston.com 有什么区别",
+      "新门户和旧门户有什么不同",
+      "两个站有什么不同"
+    ],
+    "answer": "https://samuelcheston.com 是当前的 Go 门户，主页是可提问的聊天界面，中英双语；https://classic.samuelcheston.com 是上一代 Astro 静态站，纯英文，靠页面浏览项目清单，没有问答。"
+  },
+  {
+    "questions": [
+      "SamuelPortal 改名了吗",
+      "SamuelPortal 现在叫什么",
+      "SamuelPortal 这个仓库去哪了",
+      "以前的 SamuelPortal 是什么"
+    ],
+    "answer": "仓库名 SamuelPortal 现在指上一代静态门户，资料清单里叫 SamuelPortal-Classic，地址 https://github.com/SamuelCheston/SamuelPortal ，对外域名是 classic.samuelcheston.com 。带聊天的新门户仓库是 SamuelPortal-Chat（Go 版在同一仓库的 go-migration 分支）。"
+  },
+  {
+    "questions": [
+      "有哪些项目",
+      "项目清单在哪看",
+      "项目列表在哪里看",
+      "这里一共几个仓库",
+      "都在哪些 GitHub 组织下",
+      "What projects are there"
+    ],
+    "answer": "项目档案在 https://classic.samuelcheston.com/projects （清单有几十个仓库，数量会变）。代码托管在两个 GitHub 组织：https://github.com/CoreMatch 和 https://github.com/SamuelCheston 。也可以在 https://samuelcheston.com 直接问某个项目是做什么的。"
+  },
+  {
+    "questions": [
+      "HRPAuth 改名了吗",
+      "HRPAuth 现在叫什么",
+      "Armorial 是什么",
+      "Armorial 就是 HRPAuth 吗",
+      "What is Armorial",
+      "What is HRPAuth"
+    ],
+    "answer": "HRPAuth 已更名 Armorial（2026-11-25 品牌切换），是身份认证核心，仓库 https://github.com/CoreMatch/Armorial-Core ，账号站在 https://auth.mcnb.dev 。旧名 HRPAuth 的文档还能在 HRPAuth-Wiki 里看到。"
+  },
+  {
+    "questions": [
+      "HA-Contract 是什么",
+      "HA-Contract 改名了吗",
+      "MC-Contract 是什么",
+      "契约仓库在哪"
+    ],
+    "answer": "MC-Contract（原名 HA-Contract）是跨服务的 API 契约与文档中心，OpenAPI 是单一事实源：https://github.com/CoreMatch/MC-Contract 。"
+  },
+  {
+    "questions": [
+      "Cupbearer 是什么",
+      "Cupbearer 原名是什么",
+      "HA-Services-Deployer 是什么",
+      "部署工具叫什么名字",
+      "Deployer 改名了吗"
+    ],
+    "answer": "Cupbearer 原名 HA-Services-Deployer，是制品部署编排后端，仓库 https://github.com/CoreMatch/Cupbearer ；配套的浏览器运维台 Cupbearer-WebUI 原名 HA-Services-MaintenanceView。"
+  },
+  {
+    "questions": [
+      "项目改过哪些名字",
+      "有哪些旧名对照",
+      "改名记录在哪里",
+      "renamed projects list"
+    ],
+    "answer": "已确认的更名：HRPAuth→Armorial、HRPAuth-WebUI→Armorial-WebUI、HRPAuth-Spigot→HRPAuth-Velocity、HA-Contract→MC-Contract、HA-Services-Deployer→Cupbearer、HA-Services-MaintenanceView→Cupbearer-WebUI、RW-HPS→Avalon-Helper、SamuelPortal→SamuelPortal-Classic。完整对照可在 https://samuelcheston.com 直接问。"
+  },
+  {
+    "questions": [
+      "哪里看变更",
+      "更新记录在哪看",
+      "有没有 changelog",
+      "怎么知道项目最近改了什么",
+      "版本历史在哪看",
+      "Where to see changes"
+    ],
+    "answer": "这些仓库没有 CHANGELOG 文件，也没有发 tag。看变更就到 GitHub 仓库的 commits 页，例如 https://github.com/CoreMatch/Vicar-QQ/commits/main 。门户自身的运行版本可以看 https://samuelcheston.com/api/health 里的 buildId 和 referenceVersion。"
+  },
+  {
+    "questions": [
+      "文档在哪里看",
+      "有没有中文文档",
+      "部署文档入口",
+      "wiki 地址是什么",
+      "Where are the docs"
+    ],
+    "answer": "对外的文档站是 Armorial Wiki：https://wiki.mcnb.dev （中英双语，含部署页如 https://wiki.mcnb.dev/deploy/vicar ）。产品侧介绍在 https://mcnb.dev ，契约类文档在 https://github.com/CoreMatch/MC-Contract 。"
+  },
+  {
+    "questions": [
+      "MatchCore 官网和 Samuel Portal 有什么区别",
+      "mcnb.dev 是什么",
+      "产品站和作品集有什么不同"
+    ],
+    "answer": "mcnb.dev 是 MatchCore 生态的双语产品站（MatchCore Arena 与 Armorial 的介绍入口），由 MatchCore-Portal 驱动；samuelcheston.com 是作者本人的作品集门户。两个站互不链接，产品叙事以产品站为准。"
+  },
+  {
+    "questions": [
+      "Vicar 是什么",
+      "Vicar 是哪个项目",
+      "Vicar 的仓库在哪",
+      "群机器人叫什么",
+      "What is Vicar"
+    ],
+    "answer": "Vicar 是群机器人套件：QQ 群里的 @Vicar 就是它。旧名/命令别名是 bb。相关仓库：核心桥接 https://github.com/CoreMatch/Vicar 、QQ 适配器 https://github.com/CoreMatch/Vicar-QQ 、账号绑定与面板 https://github.com/CoreMatch/Vicar-Armorial 、Minecraft 侧插件 https://github.com/CoreMatch/Vicar-MC 。"
+  },
+  {
+    "questions": [
+      "从哪里开始了解",
+      "新人从哪里入手",
+      "第一次来该问什么",
+      "How do I start"
+    ],
+    "answer": "最快是在 https://samuelcheston.com 主页直接问一句想了解的东西；想系统看就去 https://classic.samuelcheston.com/projects 翻项目档案，或看 https://wiki.mcnb.dev 。在 QQ 群里则 @Vicar 提问、发 /vicar 帮助 看指令。"
+  },
+  {
+    "questions": [
+      "Silo40 是什么",
+      "MartialArtSchool 是什么",
+      "Silo40 和 MartialArtSchool 什么关系"
+    ],
+    "answer": "Silo40 是自制的筒仓生存模拟引擎与游戏（https://github.com/SamuelCheston/Silo40 ）；MartialArtSchool 是它的第一个换皮主题（武术学校），共用同一套引擎（https://github.com/SamuelCheston/MartialArtSchool ）。"
+  },
+  {
+    "questions": [
+      "Avalon 是什么",
+      "Cascade 是什么",
+      "MatchCore Arena 是什么"
+    ],
+    "answer": "Avalon 是 Rusted Warfare 的 Go 专用服务端，Cascade 是 RW 群组的边缘反代，MatchCoreArena-Server 负责匹配与结算（Elo、队列、分配）。都在 https://github.com/CoreMatch 下，产品侧介绍见 https://mcnb.dev 。"
+  },
+  {
+    "questions": [
+      "门户支持哪些语言",
+      "门户有中文版吗",
+      "聊天支持英文吗",
+      "怎么切换英文"
+    ],
+    "answer": "聊天门户中英双语，界面语言由浏览器 Cookie 记录，切到 English 后回答也用英文。经典版门户 https://classic.samuelcheston.com 只有英文。"
+  },
+  {
+    "questions": [
+      "门户是客服吗",
+      "这里能提工单吗",
+      "能在门户报 bug 吗",
+      "有问题找谁"
+    ],
+    "answer": "门户是作品集，不是客服渠道。要报问题就到对应 GitHub 仓库提 issue（https://github.com/CoreMatch 或 https://github.com/SamuelCheston ），或在 QQ 群里 @Vicar 问，作者看得到。"
+  },
+
+  {
+    "questions": [
+      "怎么在QQ群里提问",
+      "QQ 群里怎么问 Vicar",
+      "怎么让 Vicar 回答问题",
+      "Vicar 怎么用",
+      "机器人怎么用",
+      "@Vicar 怎么提问",
+      "How do I ask Vicar in QQ"
+    ],
+    "answer": "在 QQ 群里 @Vicar 然后直接写问题，一行纯文本，例如「@Vicar 门户地址是什么」。必须 @ 到机器人本体才算提问；不 @ 的普通聊天不会回复。想问已收录的固定问题，发 /vicar 帮助 能看到指令面板。"
+  },
+  {
+    "questions": [
+      "@Vicar 没反应",
+      "@了机器人不回复",
+      "Vicar 不回我消息",
+      "为什么没回答",
+      "机器人在群里不理人"
+    ],
+    "answer": "按这个顺序自查：1) 有没有 @ 到机器人本身（@ 群成员不算）；2) 消息是不是带图片、文件、表情卡片或多行换行，这些会被静默丢弃；3) 问题是不是一行 500 字以内，超了不处理；4) 一分钟内问了 5 次以上会提示稍后再试；5) 上一个话题还在处理中也会提示；6) 机器人群掉线时同样没反应，稍后重试即可。"
+  },
+  {
+    "questions": [
+      "Vicar 支持哪些平台",
+      "机器人支持 Telegram 吗",
+      "支持 Discord 吗",
+      "Vicar 支持微信吗",
+      "Which platforms does Vicar support"
+    ],
+    "answer": "Vicar 目前支持 QQ、Telegram、Discord 三个平台。没有微信支持。各平台的账号绑定互相独立，QQ 绑过不等于 Telegram 绑过。"
+  },
+  {
+    "questions": [
+      "Vicar 支持QQ私聊吗",
+      "能私聊机器人吗",
+      "QQ 私聊 Vicar 有用吗",
+      "Can I DM the bot"
+    ],
+    "answer": "QQ 侧只处理群消息（群聊和 @机器人 消息），私聊发给机器人不会被处理。要用私聊功能请到 Telegram 或 Discord 的对应群/频道。"
+  },
+  {
+    "questions": [
+      "怎么继续上一轮对话",
+      "Vicar 怎么追问",
+      "怎么接着刚才的问题问",
+      "接着问怎么弄",
+      "Vicar 能记住上一个问题吗",
+      "How to follow up"
+    ],
+    "answer": "两种方式：1) 引用你想继续的那条 Vicar 回复，再 @Vicar 写追问；2) 直接 @Vicar 并以「接着问：」或「继续问：」开头。上下文只在服务端内存里保留 3 轮、话题 10 分钟有效，过期就要重新交代背景。"
+  },
+  {
+    "questions": [
+      "Vicar 上下文保留多久",
+      "话题多久过期",
+      "机器人记几轮对话",
+      "How long is the conversation kept"
+    ],
+    "answer": "QQ 群里的追问上下文放在服务器内存里：单个话题 10 分钟过期，只带最近 3 轮，最多同时记 256 个话题。服务重启后话题就没了，需要重新说明背景。"
+  },
+  {
+    "questions": [
+      "找不到这段对话的上下文。请补充背景后重新 @Vicar。",
+      "找不到这段对话的上下文是什么意思",
+      "提示找不到上下文怎么办"
+    ],
+    "answer": "意思是你想引用或「接着问」的那一轮已经不在内存里了（超时、服务重启，或者引用的是别的话题）。解决办法：把背景写全，重新 @Vicar 问一次，不要只发半句。"
+  },
+  {
+    "questions": [
+      "当前有多个话题。请引用你想继续的那条 Vicar 回复，再 @Vicar 提问。",
+      "当前有多个话题是什么意思",
+      "Vicar 说多个话题怎么办"
+    ],
+    "answer": "说明这个群里同时有超过一个可追问的话题，机器人无法判断你要接哪一条。请长按/右键你想继续的那条 Vicar 回复，选「引用」，再 @Vicar 写问题。"
+  },
+  {
+    "questions": [
+      "这个话题正在处理，或聊天请求过多。请稍后再试。",
+      "这个话题正在处理是什么意思",
+      "聊天请求过多怎么办"
+    ],
+    "answer": "两种情况之一：你上一个问题还在排队生成（同一个话题不会并发跑两次），或者你一分钟内的提问超过 5 次、服务端 4 个处理位都占满了。等上一条回答出来再问，或者歇一分钟再试。"
+  },
+  {
+    "questions": [
+      "暂时无法将问题加入队列，请稍后重新发送。",
+      "无法将问题加入队列怎么办"
+    ],
+    "answer": "这是排队入口满了（同群同时有太多待处理请求）。等十几秒再重新 @Vicar 发一次；如果连续几次都这样，说明后端问答服务不可用，去 https://samuelcheston.com/api/health 看是否返回 ok:true。"
+  },
+  {
+    "questions": [
+      "Samuel Portal Chat 暂时无法回答，请稍后再试。",
+      "Vicar 说暂时无法回答怎么办",
+      "机器人回答不了"
+    ],
+    "answer": "这是 QQ 桥接调门户问答失败（超时或上游报错，等待上限 125 秒）。先直接到 https://samuelcheston.com 主页问同样的问题验证：网页能答就稍后再回群里 @Vicar；网页也报错就把 /api/health 的结果反馈出来。"
+  },
+  {
+    "questions": [
+      "群里提问有次数限制吗",
+      "Vicar 一分钟能问几次",
+      "机器人频率限制是多少",
+      "Is there a rate limit for Vicar"
+    ],
+    "answer": "有。同一个发送者在 QQ 群里的门户问答是每分钟最多 5 次，超出会提示稍后再试；另外同一时刻只允许一个话题在处理。普通指令（帮助、绑定、皮肤等）限速更严：每 15 秒 4 次。"
+  },
+  {
+    "questions": [
+      "一个问题最多能写多少字",
+      "群里提问字数限制",
+      "Vicar 消息太长会怎样",
+      "提问有长度限制吗"
+    ],
+    "answer": "QQ 群里发给 Vicar 的提问要控制在 500 字以内，且不能带换行、控制字符和 @ 标签，超长的内容会被当成无效文本不处理。要问长问题请拆成几行分次发，或直接到 https://samuelcheston.com 网页提问（那里上限 4000 字）。"
+  },
+  {
+    "questions": [
+      "Vicar 的回复会被截断吗",
+      "机器人回答太长怎么办",
+      "为什么回答说到一半没了",
+      "Is the reply truncated"
+    ],
+    "answer": "会。发到 QQ 的回复超过 500 字时，保留前 499 字并在结尾加省略号；正文里的 < 会被换成全角 ＜，控制字符换成空格，Markdown 符号会转义。要完整长答案请去 https://samuelcheston.com 问。"
+  },
+  {
+    "questions": [
+      "Vicar 回答要等多久",
+      "机器人多久回复",
+      "提问超时是多少秒",
+      "How long does Vicar take"
+    ],
+    "answer": "桥接侧等门户回答的上限是 125 秒，超过就回「暂时无法回答，请稍后再试」。指令类回复更快：状态查询的下游请求 2.5 秒超时，命令投递 30 秒内有效。通常几秒到几十秒。"
+  },
+  {
+    "questions": [
+      "深度思考怎么用",
+      "怎么让机器人认真想一想",
+      "请深度思考是什么意思",
+      "怎么关闭深度思考",
+      "Deep thinking mode"
+    ],
+    "answer": "在提问前加指令：「请深度思考：你的问题」「请深入分析这个问题」「详细推理：…」会走高推理档；反过来「不用深度思考，直接给我结论」走低推理档。网页门户上对应「深度思考」开关，QQ 里只能靠这句话。"
+  },
+  {
+    "questions": [
+      "vicar 帮助",
+      "/vicar 帮助",
+      "/vicar 菜单",
+      "Vicar 有哪些指令",
+      "机器人的指令列表",
+      "/vicar help",
+      "help 命令怎么用"
+    ],
+    "answer": "发 /vicar 帮助（或 /vicar 菜单、/vicar help，旧前缀 /bb 也认）会返回操作面板：绑定账号、旋转皮肤、游戏喊话、游戏私聊、网页面板等按钮，附用法。注意按钮点了不会自动发送，需要手动 @机器人 再输入对应指令。"
+  },
+  {
+    "questions": [
+      "/bb 还能用吗",
+      "bb 命令是什么",
+      "旧的 bb 指令还能用吗",
+      "Can I still use /bb"
+    ],
+    "answer": "能。/bb 是 Vicar 的旧名，作为指令前缀仍然可用，例如 /bb 帮助 等价于 /vicar 帮助 ；网页面板的旧路径 /botbridge 也会自动跳到 /vicar 。新文档一律用 Vicar。"
+  },
+  {
+    "questions": [
+      "/mc status",
+      "mc status 是什么指令",
+      "怎么查 MatchCore 服务状态",
+      "查状态命令"
+    ],
+    "answer": "在群里发两个词 mc status （也可以写成 /mc status），机器人回 MatchCore Arena 侧服务的状态。注意必须正好两个词、行首不能有空格；服务侧拿不到数据时会回「暂时无法取得服务状态，请稍后查询。」"
+  },
+  {
+    "questions": [
+      "/ha status",
+      "ha status 是什么指令",
+      "怎么查 Armorial 服务状态",
+      "HA 状态是什么意思"
+    ],
+    "answer": "在群里发 ha status （或 /ha status），机器人回 Armorial 侧的探测结果：Armorial 进程、游戏档案查询、进服查询、皮肤库、皮肤兼容接口，取值有正常/异常/不可用/状态未确认等。同样要求正好两个词。"
+  },
+  {
+    "questions": [
+      "暂时无法取得服务状态，请稍后查询。",
+      "查不到服务状态怎么办",
+      "状态查询失败是什么意思"
+    ],
+    "answer": "表示桥接层拿不到 mc 或 ha 服务的应答（命令在队列里 30 秒内没跑完，或下游服务不可用）。稍等再发一次 mc status / ha status；持续失败说明对应服务侧有问题。"
+  },
+  {
+    "questions": [
+      "一条消息能写好几个指令吗",
+      "能一次问多个问题吗",
+      "机器人怎么解析多行消息",
+      "Can I send multiple commands at once"
+    ],
+    "answer": "不能。带换行的消息会被整条丢弃；只有正好两个词的 mc status / ha status 算状态命令，其余文本一律当作一条提问交给问答。要发多个指令请分多条消息发。"
+  },
+  {
+    "questions": [
+      "重复发同一个问题会怎样",
+      "Vicar 会重复回答吗",
+      "连发两次一样的问题",
+      "会不会去重"
+    ],
+    "answer": "同一条平台消息只会处理一次（按消息 id 幂等），但你手动连发两条相同内容会被当成两次提问，各答一次。指令另有节流：同一发送者 15 秒内最多 4 次，超出的那条会被直接吞掉、不报错。"
+  },
+  {
+    "questions": [
+      "@ 别人算不算 @ 机器人",
+      "引用机器人的回复再@有用吗",
+      "引用消息会被处理吗",
+      "Quote a reply and mention"
+    ],
+    "answer": "@ 群成员不算 @ 机器人，只有 @ 机器人本体才算。引用机器人的回复再 @ 机器人是有效的追问方式（引用行本身不入队，只作为话题定位）；但引用消息里以 / 开头的指令会被丢弃。"
+  },
+  {
+    "questions": [
+      "机器人掉线了会补发吗",
+      "掉线期间的消息还会回答吗",
+      "重连后消息找回吗"
+    ],
+    "answer": "不会。桥接会自动重连（指数退避，最长 30 秒一次），但掉线期间没收到的消息不会补处理；已经排队但未发出的命令回复 30 秒后过期，主动消息 2 分钟过期，过期就作废。"
+  },
+  {
+    "questions": [
+      "机器人在群里主动发几条消息",
+      "主动推送有频率限制吗",
+      "为什么群消息发不出去",
+      "Active message limit"
+    ],
+    "answer": "主动推送到某个群的消息，每个群每分钟最多 2 条，队列上限 64 条；超了就返回容量已满。从群里 @ 机器人的回答走的是被动回复通道，不受这个 2 条/分钟限制。"
+  },
+  {
+    "questions": [
+      "回答很机械像模板",
+      "为什么回复很短",
+      "机器人回答不像大模型",
+      "Vicar 用的是 PyBot 吗"
+    ],
+    "answer": "有可能这段来自 PyBot：门户会先用规则引擎 PyBot 处理问候寒暄和已收录的常见问题，命中就直接返回固定答案，不调大模型，所以看着短而机械。想要详细回答就把问题写具体，或者在 https://samuelcheston.com 用「深度思考」。"
+  },
+  {
+    "questions": [
+      "怎么让机器人说英文",
+      "Vicar 回复语言怎么改",
+      "群里能切英文吗",
+      "Change Vicar language"
+    ],
+    "answer": "回复语言按发送者的偏好走，群配置默认是中文。最可靠的做法是用英文提问，或在 https://samuelcheston.com 把界面切成 English（记录在浏览器 Cookie），之后的回答用英文。"
+  },
+  {
+    "questions": [
+      "Vicar 的指令要用中文还是英文",
+      "支持英文指令吗",
+      "/vicar bind 能用吗",
+      "English commands"
+    ],
+    "answer": "两种都认。帮助/help、菜单/menu、绑定/bind、确认/confirm、解绑/unlink、皮肤/skin、同步/sync、喊话/shout、私聊/whisper 互为别名，加 /vicar 或 /bb 前缀都可以。"
+  },
+  {
+    "questions": [
+      "机器人不回复我引用发送的图片",
+      "Vicar 能看图吗",
+      "机器人支持发图片吗",
+      "Can the bot read images"
+    ],
+    "answer": "不支持。带附件（图片、文件、卡片）的消息会被判定为非纯文本直接丢弃，机器人也不会读图。皮肤预览是它主动发出的 GIF 链接，属于出站内容。"
+  },
+
+  {
+    "questions": [
+      "怎么绑定账号",
+      "如何绑定 Armorial",
+      "QQ 怎么绑定游戏账号",
+      "绑定流程",
+      "怎么关联账号",
+      "How to bind my account"
+    ],
+    "answer": "群里发 /vicar 绑定 → 机器人回一个链接 → 打开链接登录要关联的 Armorial 账号（账号站在 https://auth.mcnb.dev ）→ 网页生成 8 位确认口令 → 10 分钟内回到发起的那个群 @Vicar 发口令，或发 /vicar 确认 8位口令 。"
+  },
+  {
+    "questions": [
+      "绑定口令无效或已过期",
+      "口令无效或已过期。请发送 /vicar 绑定 重新开始。",
+      "8位口令不对怎么办",
+      "binding code expired"
+    ],
+    "answer": "口令一次性、从 Vicar 发出链接起最多 10 分钟（截止时间以网页显示为准），过期或用过后就无效。重新发 /vicar 绑定 取新链接即可。如果提示「口令无效或已过期。当前 QQ 已绑定 Armorial。」说明绑定其实已经完成。"
+  },
+  {
+    "questions": [
+      "为什么要登录别的 Armorial 账号",
+      "请登录你的 QQ 已绑定的 Armorial 账号。",
+      "insufficient_auth_level 是什么意思",
+      "绑定提示要用已绑定的账号"
+    ],
+    "answer": "网页生成口令时必须登录与这个 QQ 已经绑定关系的那个 Armorial 账号，用别人的账号点会被拒绝。如果登错了，退出后登录正确账号再生成口令。"
+  },
+  {
+    "questions": [
+      "怎么解绑",
+      "如何解除绑定",
+      "怎么换绑定的账号",
+      "QQ 解绑 Armorial",
+      "/vicar 解绑",
+      "How to unlink"
+    ],
+    "answer": "两条路：群里发 /vicar 解绑（不带参数），回「已解除本 QQ 的 Armorial 绑定。」；或打开 Vicar 网页面板 https://auth.mcnb.dev/vicar 点「解除 QQ 绑定」并确认。想换别的 Armorial 账号，必须先解绑再重新走绑定流程。"
+  },
+  {
+    "questions": [
+      "一个账号能绑几个QQ",
+      "同一个 Armorial 能绑多个群吗",
+      "一个QQ能绑几个账号",
+      "Can one account bind multiple QQ"
+    ],
+    "answer": "一个 Armorial 账号在一个平台上只绑一个发起者，一个 QQ 也只能绑一个 Armorial 账号，是一对一。已绑定时再申请会提示「该 Armorial 账号已绑定其他 QQ」，要先解绑。QQ、Telegram、Discord 三个平台的绑定互相独立。"
+  },
+  {
+    "questions": [
+      "重复发 /vicar 绑定 会怎样",
+      "绑定链接能生成几个",
+      "旧的绑定链接还能用吗",
+      "binding link overwritten"
+    ],
+    "answer": "同一个发送者同时只保留一条待用的绑定请求，再发一次 /vicar 绑定 会覆盖上一条，旧链接随即作废。用最新那条链接和口令。"
+  },
+  {
+    "questions": [
+      "Vicar 网页面板地址",
+      "绑定网页在哪里打开",
+      "面板链接是什么",
+      "botbridge 页面去哪了",
+      "Vicar panel URL"
+    ],
+    "answer": "Vicar 指令面板挂在 Armorial 站点下：https://auth.mcnb.dev/vicar （旧路径 /botbridge 会自动跳转）。需要先用对应平台绑定的 Armorial 账号登录，未登录只显示「登录 Armorial」。"
+  },
+  {
+    "questions": [
+      "网页面板能做什么",
+      "面板上有什么操作",
+      "绑定网页上能改皮肤吗",
+      "What can the Vicar panel do"
+    ],
+    "answer": "面板上有：按票据确认绑定（生成 8 位口令）、解除平台绑定、发起悄悄话（输入最多 200 字正文），以及一组指令用法说明。皮肤预览、喊话、绑定发起都要在群里做，网页只提供入口和链接。"
+  },
+  {
+    "questions": [
+      "怎么查看我的皮肤",
+      "旋转皮肤怎么用",
+      "皮肤 GIF 链接",
+      "/vicar 皮肤",
+      "How to see my skin"
+    ],
+    "answer": "绑定后在群里发 /vicar 皮肤 ，机器人回一个旋转皮肤 GIF 链接，10 分钟内有效，链接可以直接转发、打开不需要登录。提示「请先在 Armorial 设置皮肤」说明默认角色还没设皮肤。"
+  },
+  {
+    "questions": [
+      "没有默认角色",
+      "创建 Minecraft 角色后即可预览皮肤",
+      "绑定成功但看不到皮肤",
+      "no default profile"
+    ],
+    "answer": "绑定只关联 Armorial 账号，皮肤来自你的 Minecraft 角色。先在 Armorial（https://auth.mcnb.dev ）创建角色并设置皮肤，再发 /vicar 皮肤 。"
+  },
+  {
+    "questions": [
+      "悄悄话怎么用",
+      "怎么给游戏玩家发私聊",
+      "私聊链接多久有效",
+      "/vicar 私聊",
+      "How to whisper a player"
+    ],
+    "answer": "群里发 /vicar 私聊 玩家名 → 机器人回一个 5 分钟有效的链接 → 用已绑定的 Armorial 账号打开，在网页输入正文（最多 200 字）发送，正文只会发给那个玩家。玩家不在线会提示核对玩家名。"
+  },
+  {
+    "questions": [
+      "游戏喊话怎么用",
+      "怎么从群里发消息到游戏",
+      "/vicar 喊话",
+      "How to shout to Minecraft"
+    ],
+    "answer": "群里发 /vicar 喊话 内容（最多 200 字，一行），机器人回「已排队发送到 Minecraft。」。前提是本群开启了互喊且你已绑定账号，否则会提示「本群未开启 Minecraft 互喊。」或「请先发送 /vicar 绑定。」"
+  },
+  {
+    "questions": [
+      "Minecraft 里怎么往群里发消息",
+      "游戏里发 qq 消息",
+      "/vicar qq 怎么用",
+      "How to send from Minecraft to QQ"
+    ],
+    "answer": "在游戏里发 /vicar qq 内容（Telegram 用 /vicar telegram ，Discord 用 /vicar discord ），内容 1 到 200 字。消息会经由 Vicar 主动推送到对应群。提示「当前 Minecraft 服务器未开启互喊。」说明所在服务器不在允许列表里，需要管理员开启。"
+  },
+  {
+    "questions": [
+      "该玩家当前不在线，请核对玩家名。",
+      "悄悄话说玩家不在线",
+      "玩家名格式要求",
+      "player offline message"
+    ],
+    "answer": "目标玩家此刻不在连接的 Minecraft 服务器上，或名字写错了。玩家名只允许字母、数字和下划线，长度 1 到 16。先确认在线再发。"
+  },
+  {
+    "questions": [
+      "本群未开启 Minecraft 互喊。",
+      "为什么提示未开启互喊",
+      "互喊默认是开的吗",
+      "shout is disabled"
+    ],
+    "answer": "群服互喊默认是关闭的，而且只转发使用 Vicar 指令的消息，普通聊天不会互通。需要群/服管理员为该群开启互喊路由，个人无法自助开启。"
+  },
+  {
+    "questions": [
+      "消息太多，请稍后再试。",
+      "提示消息太多",
+      "喊话发不出去",
+      "悄悄话发不出去",
+      "The message queue is full"
+    ],
+    "answer": "这是游戏侧转发队列满（待处理消息已达 16 条以上）时的提示，本次消息没有入队。等几秒重发即可，不要连续猛发，否则只会继续积压。"
+  },
+  {
+    "questions": [
+      "Minecraft 聊天暂未连接，请稍后再试。",
+      "互喊连不上",
+      "游戏侧不在线",
+      "Minecraft relay is offline"
+    ],
+    "answer": "说明桥接与 Minecraft 侧的转发通道当前没连上（插件未启用、令牌或地址没配好、或对应服务掉线）。玩家可以稍后重试；需要管理员检查 Vicar 服务与插件配置，个人无法修复。"
+  },
+  {
+    "questions": [
+      "怎么进服",
+      "服务器地址是什么",
+      "怎么加入游戏",
+      "进服要什么条件",
+      "How do I join the server"
+    ],
+    "answer": "账号侧先在 Armorial 注册并创建 Minecraft 角色：https://auth.mcnb.dev ，皮肤也在那里设置；生态说明与部署文档见 https://wiki.mcnb.dev ，MatchCore Arena 的介绍与状态在 https://mcnb.dev 。群内可发 ha status / mc status 查服务是否正常。具体进服 IP 和准入条件不在公开资料里，需要问群管理。"
+  },
+  {
+    "questions": [
+      "客户端用什么",
+      "SamuelClient 是什么",
+      "要下载启动器吗",
+      "What launcher should I use"
+    ],
+    "answer": "自研启动器是 SamuelClient（Wails 跨平台客户端，https://github.com/CoreMatch/SamuelClient ），走 Armorial 账号认证与皮肤。普通 Minecraft 客户端配合 Armorial 的 Yggdrasil 兼容接口也能用，细节见 https://wiki.mcnb.dev 。"
+  },
+  {
+    "questions": [
+      "权限不够是什么意思",
+      "insufficient auth level",
+      "为什么提示未授权",
+      "提示服务暂不可用"
+    ],
+    "answer": "「请登录你的 QQ 已绑定的 Armorial 账号」表示登录的账号层级不够或不是绑定账号；「服务暂不可用，请稍后再试」是后端不可达或票据已失效。前者换正确账号登录，后者回群里重新 /vicar 绑定 取新链接。"
+  },
+  {
+    "questions": [
+      "旧的16位口令还能用吗",
+      "以前不是8位口令",
+      "绑定口令几位",
+      "binding code length"
+    ],
+    "answer": "现在是 8 位数字口令；旧的 16 位随机口令仍然被接受以兼容历史记录，网页生成时默认走 8 位。群里提交时两种格式都能过校验。"
+  },
+  {
+    "questions": [
+      "绑定后 QQ 换人了怎么办",
+      "别人用我的QQ绑定会怎样",
+      "绑定是按群成员的吗",
+      "how binding identifies me"
+    ],
+    "answer": "绑定关系挂在群成员的机器人身份（member_openid）上，不是按昵称。同一个 QQ 在别的群是另一个身份，需要在那个群单独绑定；换人使用同一 QQ 也会沿用原绑定，请自行解绑。"
+  },
+
+  {
+    "questions": [
+      "门户聊天记录存在哪里",
+      "对话历史保存在服务器吗",
+      "历史隐私如何",
+      "别人能看到我的对话吗",
+      "Where is chat history stored"
+    ],
+    "answer": "对话历史只保存在你当前浏览器的 localStorage，服务器不保存你的对话内容，可在页面里导出或一键清空。上限是最多 30 个会话、单会话 80 条、总量约 100 万字符，超了会自动淘汰旧内容。换浏览器或清缓存就没了。"
+  },
+  {
+    "questions": [
+      "提问会发到模型吗",
+      "门户会把我的内容发给第三方吗",
+      "隐私说明",
+      "数据会被记录吗",
+      "Is my data sent to a model"
+    ],
+    "answer": "新的提问和必要上下文会发送到服务器并交给配置的模型服务；本地资料不足时服务器还会按需抓取资料清单里的公开文档链接。请勿输入密码、证件号码或联系方式等敏感信息。"
+  },
+  {
+    "questions": [
+      "怎么清空聊天记录",
+      "门户历史能删掉吗",
+      "能导出对话吗",
+      "How to clear chat history"
+    ],
+    "answer": "在 https://samuelcheston.com 页面左侧的历史区可以重命名、删除单个会话或一键清空全部；导出支持 Markdown 和 JSON。所有数据都在你本地浏览器里，删了就没了。"
+  },
+  {
+    "questions": [
+      "门户能上传文件吗",
+      "支持图片提问吗",
+      "门户可以发附件吗",
+      "Does the portal accept files"
+    ],
+    "answer": "不支持附件，只能发文本。也没有用户可见的工具面板；一次请求最多带 20 条消息、请求体 32 KB。"
+  },
+  {
+    "questions": [
+      "门户提问字数上限",
+      "问题太长的提示",
+      "请输入 1–4000 个字符的问题。",
+      "invalidQuestion 是什么意思",
+      "input length limit"
+    ],
+    "answer": "网页门户的问题限 1 到 4000 个字符，超过 3500 会显示字数计数；超长会返回「请输入 1–4000 个字符的问题。」或「输入过长，请缩短后重试。」，把问题拆短重发即可。"
+  },
+  {
+    "questions": [
+      "门户有频率限制吗",
+      "请求过于频繁怎么办",
+      "门户提示请求过于频繁怎么办",
+      "门户问答一分钟几次",
+      "Portal rate limit"
+    ],
+    "answer": "网页门户按来源 IP 限流：每分钟 20 次，同时最多 5 个并发请求。超了分别返回「请求过于频繁，请稍后再试。」（429，带 Retry-After）和「服务当前繁忙，请稍后再试。」（503）。"
+  },
+  {
+    "questions": [
+      "生成超时，请稍后重试。",
+      "门户回答超时是多少秒",
+      "回答卡住不动了",
+      "Portal timeout"
+    ],
+    "answer": "门户单次回答的总时限是 120 秒，超过返回「生成超时，请稍后重试。」（504）。可以先点「重新回答」，或把问题缩小、关掉深度思考再问。"
+  },
+  {
+    "questions": [
+      "门户能停止生成吗",
+      "怎么重试回答",
+      "回答不满意怎么办",
+      "Can I stop or retry the answer"
+    ],
+    "answer": "可以。生成中有「停止生成」；回答下方有「重新回答」，重试后旧内容会保留并插入「已重新回答，旧内容已保留」的分隔线。还支持会话内搜索和导出。"
+  },
+  {
+    "questions": [
+      "深度思考按钮不见了",
+      "为什么没有深度思考开关",
+      "深度思考按钮什么时候出现",
+      "Deep thinking button missing"
+    ],
+    "answer": "「深度思考」开关只有在门户启用了 PyBot 路由时才出现（取决于服务端 /api/health 里 answerRouting.pyBotEnabled 是否为 true）。没开启时直接用普通问答，也可以在问题里写「请深度思考：…」表达同样的意图。"
+  },
+  {
+    "questions": [
+      "PyBot 是什么",
+      "PyBot 是干什么的",
+      "What is PyBot",
+      "pybot2openai 是什么"
+    ],
+    "answer": "PyBot 是一个基于规则生成本地回复的对话引擎；pybot2openai（https://github.com/SamuelCheston/pybot2openai ）把它包成 OpenAI Chat Completions 兼容服务，供门户先做闲聊和 FAQ 命中，不命中再交给模型。默认只监听本机 127.0.0.1:2801，模型名固定为 pybot 。"
+  },
+  {
+    "questions": [
+      "什么是 FAQ 分流",
+      "门户的 FAQ 是怎么工作的",
+      "为什么我的问题被秒回",
+      "FAQ routing how it works"
+    ],
+    "answer": "门户收到问题后先花最多 1 秒查 PyBot 的 FAQ 表：按规范化后的整句精确匹配，命中就把条目答案原文直接返回（所以是秒回）；没命中时 PyBot 返回一个 escalate_model 交接信号，门户把原问题交给正常问答分流。FAQ 请求超时或出错也照走正常问答。"
+  },
+  {
+    "questions": [
+      "escalate_model 是什么",
+      "escalate_model called 是什么意思",
+      "这个工具调用是什么",
+      "What is escalate_model"
+    ],
+    "answer": "escalate_model 是 PyBot 的交接信号：FAQ 没命中时返回一个无参数的函数调用（arguments 为 {}），表示「请交给接手模型」。它不会真的执行任何工具，只是告诉调用方继续走普通问答。门户开着调试输出时你会在答案前看到这一行。"
+  },
+  {
+    "questions": [
+      "FAQ 匹配规则是什么",
+      "问法差一个字就不命中吗",
+      "为什么大小写不影响匹配",
+      "FAQ matching rules"
+    ],
+    "answer": "FAQ 是整句精确匹配：忽略大小写、把多余空白折叠成一个空格、去掉句首句尾的空白和句末常见标点（? ? . 。 ！ !）。句子中间的标点仍然算差异，多个问法要分别登记；差一个字、换种说法就是不命中。"
+  },
+  {
+    "questions": [
+      "模型服务尚未配置，请联系门户主人。",
+      "门户说模型没配置",
+      "modelUnconfigured 怎么办"
+    ],
+    "answer": "这是门户运行环境里没配模型服务（返回 503）。QQ 群里的 @Vicar 提问也会受影响。个人无法自助修复，可以到 https://samuelcheston.com/api/health 确认 modelMode 是否变成 live 后再试。"
+  },
+  {
+    "questions": [
+      "资料暂时无法读取，请稍后再试。",
+      "助手规则暂时不可用，请稍后再试。",
+      "门户提示资料不可用",
+      "references unavailable error"
+    ],
+    "answer": "前者是门户依赖的版本化资料包读不到（500），后者是助手规则加载失败（500），都属于服务端数据问题，稍后重试；持续出现可在 https://samuelcheston.com/api/health 看 referenceCount 与 buildId 是否正常。"
+  },
+  {
+    "questions": [
+      "访客模型设置已移除。请刷新页面，使用站点配置的模型。",
+      "门户提示模型设置已移除",
+      "为什么不能自己选模型"
+    ],
+    "answer": "访客侧的自选模型功能已经移除，统一使用站点配置的模型。刷新页面即可，旧界面残留的模型参数会直接返回这条提示。"
+  },
+  {
+    "questions": [
+      "模型没有返回内容。可以点重试再问一次。",
+      "回答是空的",
+      "emptyAnswer 是什么意思"
+    ],
+    "answer": "上游模型返回了空内容。点「重新回答」再试一次；如果是通过 QQ 群提问，请重新 @Vicar 发一遍。反复出现可以换种问法或关掉深度思考。"
+  },
+  {
+    "questions": [
+      "网络已断开。恢复连接后再发送或重试。",
+      "网页发送失败怎么办",
+      "提示发送失败请检查网络"
+    ],
+    "answer": "页面检测到浏览器离线，消息没有发出。恢复网络后点重试即可，已输入的内容会保留；重进页面也能从本地历史里找回。"
+  },
+  {
+    "questions": [
+      "正在打开个人门户…",
+      "门户一直转圈",
+      "门户加载不出来",
+      "页面显示正在打开个人门户",
+      "Portal stuck loading"
+    ],
+    "answer": "这是门户的加载占位（正在打开个人门户…）。如果长时间停在加载态，先访问 https://samuelcheston.com/api/health 看是否返回 ok:true；返回不了说明服务没起来，稍后重试。"
+  },
+  {
+    "questions": [
+      "门户的回答为什么不带引用和来源",
+      "为什么不说依据",
+      "回答里没有链接",
+      "Why no citations"
+    ],
+    "answer": "门户按第一人称作品集设计，明确不输出引用编号、来源清单、依据段落、核查提示和通用 AI 免责声明。想要具体出处就直接追问「这个在哪个仓库」，或在项目档案里查对应 README。"
+  },
+  {
+    "questions": [
+      "门户提示这是本地 Mock 回答",
+      "什么是 Mock 模式",
+      "mock mode 是什么",
+      "这是本地 Mock 回答，不会调用外部模型。"
+    ],
+    "answer": "说明门户跑在 Mock（模拟）模式下，不调用外部模型，只给占位回答；资料不足时会显示「我这里还没有公开这方面的介绍。」生产环境是否 Mock 可以在 https://samuelcheston.com/api/health 的 modelMode 字段确认（live 为真实模型）。"
+  },
+
+  {
+    "questions": [
+      "门户健康检查地址",
+      "怎么确认门户是否正常运行",
+      "有没有健康接口",
+      "health endpoint",
+      "Is there a status page"
+    ],
+    "answer": "门户：GET https://samuelcheston.com/api/health ，正常返回 ok:true，并带 buildId、referenceVersion、referenceCount、modelMode、answerRouting（含 pyBotEnabled）等公开字段。这是无需登录的只读接口，排查问题时常附上它的结果最有用。"
+  },
+  {
+    "questions": [
+      "Vicar 服务的健康检查",
+      "机器人有健康接口吗",
+      "healthz 返回什么",
+      "Vicar health endpoint"
+    ],
+    "answer": "Vicar 各服务都提供 GET /healthz（返回 {\"success\":true,\"data\":{\"status\":\"ok\"}}）和 GET /readyz（未就绪返回 503，code botbridge_unavailable）。这两个是监听在本机的运维接口，不对外网开放，普通用户请用群里的 mc status / ha status 查状态。"
+  },
+  {
+    "questions": [
+      "门户问答用的是哪个模型",
+      "现在跑的什么模型",
+      "模型名字会变吗",
+      "Which model does the portal use"
+    ],
+    "answer": "模型由服务端配置，随时会调整，不在 FAQ 里写死。想确认当前值看 https://samuelcheston.com/api/health 的 modelMode 和模型信息；开启调试输出时，答案开头会写「当前消息已分流到 <模型名>。」"
+  },
+  {
+    "questions": [
+      "门户的资料库多久更新一次",
+      "资料是最新的吗",
+      "referenceVersion 是什么",
+      "How fresh are the references"
+    ],
+    "answer": "门户的项目资料来自一个独立仓库同步的版本化资料包，服务端配有定时同步，但不保证实时（同步状态可在 /api/health 的 referenceSync 字段查看）。当前生效的资料版本就是 /api/health 里的 referenceVersion；问「XX 最新动态」时门户也会说明信息可能滞后。"
+  },
+  {
+    "questions": [
+      "怎么自己跑 PyBot 服务",
+      "pybot2openai 怎么启动",
+      "PyBot 监听哪个端口",
+      "How to run pybot2openai locally"
+    ],
+    "answer": "在仓库根目录 go run . 即可（需要 Go 1.26+、uv、Python 3.12+，首次会自动 uv sync）。默认只监听 127.0.0.1:2801，模型名 pybot，Base URL http://127.0.0.1:2801/v1 ，API Key 随便填（不校验）。仓库：https://github.com/SamuelCheston/pybot2openai"
+  },
+  {
+    "questions": [
+      "怎么给 PyBot 配 FAQ",
+      "FAQ 文件怎么设置",
+      "PYBOT_FAQ_FILE 是什么",
+      "怎么启用 FAQ 命中",
+      "How to configure the FAQ file"
+    ],
+    "answer": "两步：1) 在 PyBot 服务的环境里设 PYBOT_FAQ_FILE 指向一个 JSON 数组文件，每项形如 {\"questions\":[\"问法1\",\"问法2\"],\"answer\":\"答案\"} ，重启服务；2) 门户侧设 ROUTER_PYBOT_FAQ=true （需要同时配好 ROUTER_PYBOT_BASE_URL ，否则启动报「ROUTER_PYBOT_FAQ requires ROUTER_PYBOT_BASE_URL」）。"
+  },
+  {
+    "questions": [
+      "FAQ 文件写错会怎样",
+      "faq.json 加载失败",
+      "FAQ 条目格式要求",
+      "FAQ file validation errors"
+    ],
+    "answer": "PyBot 启动时严格校验：不是 JSON 数组报 parse FAQ；空数组报 FAQ must contain at least one entry；缺 questions 或 answer 报 FAQ entry N needs questions and an answer；同一问法映射到不同答案或出现空问法报 empty or conflicting question in FAQ entry N。校验不过服务直接起不来，不会静默跳过。"
+  },
+  {
+    "questions": [
+      "FAQ 查询超时多久",
+      "PyBot 挂了门户会怎样",
+      "PyBot 不可用时还能问吗",
+      "FAQ timeout behavior"
+    ],
+    "answer": "FAQ 查询只给 1 秒，超时或失败一律退回普通问答分流，用户无感。如果 PyBot 的闲聊路径本身失败，门户会用默认模型重试一次（审计标签 pybot-fallback）。所以 PyBot 掉线时门户仍然能答，只是少了 FAQ 秒回。"
+  },
+  {
+    "questions": [
+      "PyBot 服务过载怎么办",
+      "503 PyBot is busy",
+      "504 PyBot exceeded the time limit",
+      "PyBot 并发上限"
+    ],
+    "answer": "PyBot 单进程串行处理，最多接纳 8 个请求（含排队），满了返回 503 overloaded；单次执行超过 60 秒返回 504 timeout，之后工作进程会被重建、内存缓存丢失。这类错误不会打断门户问答，会回退到模型路径。"
+  },
+  {
+    "questions": [
+      "PyBot 的请求限制是多少",
+      "PyBot 消息长度上限",
+      "对 PyBot 请求体大小限制",
+      "PyBot request limits"
+    ],
+    "answer": "请求体上限 2 MiB；每次最多 129 条消息，单条正文最多 8192 字符，全部消息合计最多 65536 字符；超了返回「empty or oversized message or conversation at messages[N]」。对话必须以 user 开头和结尾，相邻同角色消息用换行拼接。"
+  },
+  {
+    "questions": [
+      "PyBot 支持哪些接口",
+      "pybot 的 API 文档在哪",
+      "有没有 openapi",
+      "PyBot API docs"
+    ],
+    "answer": "只实现 OpenAI 的 Models 与 Chat Completions 两个接口（没有 Responses API）：GET /v1/models 、GET /v1/models/pybot 、POST /v1/chat/completions 。本机运行时交互文档在 http://127.0.0.1:2801/docs ，OpenAPI 定义在仓库里的 openapi.json 。未知模型 404，不支持的参数 400。"
+  },
+  {
+    "questions": [
+      "PyBot 会把回复记到服务器吗",
+      "PyBot 有缓存吗",
+      "PyBot 的记忆保存多久",
+      "PyBot memory cache"
+    ],
+    "answer": "PyBot 只在内存里保留最多 64 个对话记忆快照，5 分钟过期，不写磁盘。工作进程被重建（超时或出错）后缓存就丢了。所以多轮措辞可能与冷启动前略有差异。"
+  },
+  {
+    "questions": [
+      "门户问答分档是什么",
+      "T0 T1 T2 是什么意思",
+      "routing-off 是什么",
+      "What are answer routing tiers"
+    ],
+    "answer": "门户可按问题把回答分到不同档位模型（T0/T1/T2，配 ROUTER_T0_* 、ROUTER_T2_* ），规则模式需要签名密钥。ROUTER_MODE=off 时全部走默认模型，审计标签是 routing-off 。这些是服务端配置，用户侧只需知道：拿不到更好答案时可以点重新回答。"
+  },
+  {
+    "questions": [
+      "当前消息已分流到 是什么意思",
+      "门户答案前面多了调试行",
+      "调试信息怎么关掉",
+      "debug routing line meaning"
+    ],
+    "answer": "那是服务端开了 ROUTER_DEBUG 时加的调试句「当前消息已分流到 <模型名>。」，不属于回答内容，也不会带进后续对话历史。普通访问者无法关闭，需要门户运行环境把 ROUTER_DEBUG 设为 false 。"
+  },
+  {
+    "questions": [
+      "门户的分流审计面板是什么",
+      "管理员怎么看分流",
+      "routing audit 在哪",
+      "分流审计怎么用"
+    ],
+    "answer": "门户有一个分流审计页（路径 /admin/routing），只有在服务端配了配对码时才注册，用一次性配对码绑定后才能看，按档位和标签（如 pybot-faq 、faq-miss 、small-talk 、upstream-fallback）筛选。会话只保留指纹，配对码连错三次会锁定入口。这是管理员用的，普通用户看不到也无需使用。"
+  },
+  {
+    "questions": [
+      "门户界面里转圈的文字是什么",
+      "为什么回答前有提示语",
+      "让我想想是什么意思",
+      "waiting message 是什么"
+    ],
+    "answer": "那是等待提示，按问题类型（比较、排查、原因、步骤、历史、一般）和你已对话的轮次轮换文案，比如「我把它们放在一起比一比。」；超过 5 秒会换成「我还在想，稍等一下。」这类跟进句。纯粹是加载反馈，不代表答案内容。"
+  },
+  {
+    "questions": [
+      "门户能问项目无关的问题吗",
+      "门户能闲聊吗",
+      "问你好会怎样",
+      "Can I chat with the portal"
+    ],
+    "answer": "可以。明确的问候、寒暄、请它讲笑话这类短句由 PyBot 规则引擎直接回，不走大模型；稍微模糊的边界闲聊会交给门户问答处理。真正的项目、账号、服务器类问题请写清楚对象，回答质量更高。"
+  }
+]

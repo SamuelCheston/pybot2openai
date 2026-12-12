@@ -1,0 +1,2015 @@
+{
+ "faqFile": "faq.json",
+ "generatedAt": "2026-12-13",
+ "verification": "答案均对照所列 HEAD 的源码/文档核对；公开 URL 与 /api/health 于 2026-12-13 用 curl 核实",
+ "repositories": {
+  "pybot2openai": {
+   "path": "/home/lnb/Desktop/SP/pybot2openai",
+   "branch": "main",
+   "head": "e3ce665",
+   "note": "faq.json/faq.sources.json 放在该仓根；核对时 HEAD，工作区含未跟踪新文件"
+  },
+  "SamuelPortal-Chat-Go": {
+   "path": "/home/lnb/Desktop/SP/SamuelPortal-Chat-Go",
+   "branch": "go-migration",
+   "head": "f5b9da1",
+   "note": "用户在制（未提交/未跟踪改动），本次仅读取未改动"
+  },
+  "SamuelPortal-References": {
+   "path": "/home/lnb/Desktop/SP/SamuelPortal-References",
+   "branch": "main",
+   "head": "babe8c5",
+   "note": "clean"
+  },
+  "Vicar": {
+   "path": "/home/lnb/Desktop/SP/Vicar",
+   "branch": "main",
+   "head": "f41c7ec",
+   "note": "dirty（deploy 脚本改动）"
+  },
+  "Vicar-QQ": {
+   "path": "/home/lnb/Desktop/SP/Vicar-QQ",
+   "branch": "main",
+   "head": "c17e52c",
+   "note": "dirty（qq/*.go 改动）"
+  },
+  "Vicar-Armorial": {
+   "path": "/home/lnb/Desktop/HA/Vicar-Armorial",
+   "branch": "main",
+   "head": "809d7c1",
+   "note": "clean"
+  },
+  "Vicar-MC": {
+   "path": "/home/lnb/Desktop/HA/Vicar-MC",
+   "branch": "main",
+   "head": "10b958a",
+   "note": "clean"
+  },
+  "MC-Contract": {
+   "path": "/home/lnb/Desktop/HA/MC-Contract",
+   "branch": "main",
+   "head": "d03dc0d",
+   "note": "clean；docs/api/error-codes.md"
+  },
+  "HRPAuth-Wiki": {
+   "path": "/home/lnb/Desktop/HA/HRPAuth-Wiki",
+   "branch": "main",
+   "head": "a81ea7f",
+   "note": "wiki.mcnb.dev 内容源，deploy/vicar.md 线上 200"
+  },
+  "HA-workspace": {
+   "path": "/home/lnb/Desktop/HA",
+   "branch": null,
+   "head": null,
+   "note": "非 git 仓库的工作区文档（项目索引.md）"
+  },
+  "live-check": {
+   "path": "(外部)",
+   "branch": null,
+   "head": null,
+   "note": "2026-12-13 curl 核实的公开 URL 状态与 /api/health 实际 JSON"
+  }
+ },
+ "entries": [
+  {
+   "index": 0,
+   "primaryQuestion": "这个门户是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 7,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "note": "门户定位与项目清单"
+    },
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md"
+    },
+    {
+     "repo": "live-check",
+     "path": "https://samuelcheston.com",
+     "symbol": "HTTP 200"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "primaryQuestion": "官网地址",
+   "domain": "门户与项目导航",
+   "questionCount": 13,
+   "sources": [
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md",
+     "note": "各站域名分工"
+    },
+    {
+     "repo": "live-check",
+     "path": "多 URL",
+     "symbol": "samuelcheston.com/classic/mcnb.dev/auth.mcnb.dev/wiki.mcnb.dev 均 200"
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "primaryQuestion": "经典版门户是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md",
+     "note": "classic.samuelcheston.com 定位；Astro 仓对应关系为推断，见缺口"
+    },
+    {
+     "repo": "live-check",
+     "path": "https://classic.samuelcheston.com/projects",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "primaryQuestion": "两个门户有什么区别",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "docs/go-migration-runbook.md",
+     "note": "Go 门户双语"
+    },
+    {
+     "repo": "live-check",
+     "path": "classic 站",
+     "symbol": "纯英文三页"
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "primaryQuestion": "SamuelPortal 改名了吗",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/references/history.en.md",
+     "note": "SamuelPortal→SamuelPortal-Classic"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/SamuelCheston/SamuelPortal",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "primaryQuestion": "有哪些项目",
+   "domain": "门户与项目导航",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "note": "43 条条目"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/CoreMatch / github.com/SamuelCheston",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "primaryQuestion": "HRPAuth 改名了吗",
+   "domain": "门户与项目导航",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/references/history.en.md",
+     "note": "HRPAuth→Armorial；2026-11-25 品牌切换日期"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/CoreMatch/Armorial-Core",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "primaryQuestion": "HA-Contract 是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/references/history.en.md",
+     "note": "HA-Contract→MC-Contract"
+    },
+    {
+     "repo": "MC-Contract",
+     "path": "agents.md",
+     "note": "契约中心定位"
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "primaryQuestion": "Cupbearer 是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/references/history.en.md",
+     "note": "HA-Services-Deployer→Cupbearer 等"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/CoreMatch/Cupbearer",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "primaryQuestion": "项目改过哪些名字",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/references/history.en.md",
+     "note": "更名清单逐项"
+    },
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "note": "aliases 8 条"
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "primaryQuestion": "哪里看变更",
+   "domain": "门户与项目导航",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/health.go",
+     "symbol": "buildId/referenceVersion",
+     "note": "无 CHANGELOG/无 tag：对各仓 git tag 与文件列表实地检查"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "字段实际存在"
+    }
+   ]
+  },
+  {
+   "index": 11,
+   "primaryQuestion": "文档在哪里看",
+   "domain": "门户与项目导航",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "live-check",
+     "path": "https://wiki.mcnb.dev/deploy/vicar",
+     "symbol": "200"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "note": "内容源"
+    }
+   ]
+  },
+  {
+   "index": 12,
+   "primaryQuestion": "MatchCore 官网和 Samuel Portal 有什么区别",
+   "domain": "门户与项目导航",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md",
+     "note": "MatchCore-Portal 双语产品站与 SamuelPortal 作品集分工、互不链接"
+    }
+   ]
+  },
+  {
+   "index": 13,
+   "primaryQuestion": "Vicar 是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "README.md"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/CoreMatch/Vicar 等四仓",
+     "symbol": "均 200"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "note": "旧名 bb"
+    }
+   ]
+  },
+  {
+   "index": 14,
+   "primaryQuestion": "从哪里开始了解",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md"
+    },
+    {
+     "repo": "live-check",
+     "path": "多入口",
+     "symbol": "主页/classic projects/wiki 均 200"
+    }
+   ]
+  },
+  {
+   "index": 15,
+   "primaryQuestion": "Silo40 是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "symbol": "Silo40/MartialArtSchool",
+     "note": "换皮主题关系"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/SamuelCheston/Silo40",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "primaryQuestion": "Avalon 是什么",
+   "domain": "门户与项目导航",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "symbol": "Avalon/Cascade/MatchCoreArena-Server"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/CoreMatch",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 17,
+   "primaryQuestion": "门户支持哪些语言",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json + messages/en.json",
+     "note": "双语消息目录"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "note": "Cookie samuel-portal-locale"
+    },
+    {
+     "repo": "live-check",
+     "path": "classic 站",
+     "symbol": "仅英文"
+    }
+   ]
+  },
+  {
+   "index": 18,
+   "primaryQuestion": "门户是客服吗",
+   "domain": "门户与项目导航",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "note": "作品集定位"
+    },
+    {
+     "repo": "HA-workspace",
+     "path": "项目索引.md"
+    }
+   ]
+  },
+  {
+   "index": 19,
+   "primaryQuestion": "怎么在QQ群里提问",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 7,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridge/bridge.go",
+     "symbol": "dispatch：必须 @ 到机器人"
+    },
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/adapter.go"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "玩家指令表"
+    }
+   ]
+  },
+  {
+   "index": 20,
+   "primaryQuestion": "@Vicar 没反应",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridge/store.go",
+     "symbol": "PlainText L57-63：>500 rune/非法字符丢弃"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/community.go",
+     "symbol": "throttle 4/15s、上限检查 L171-178"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "5 次/分钟、slots 4"
+    },
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/events.go",
+     "note": "附件丢弃"
+    }
+   ]
+  },
+  {
+   "index": 21,
+   "primaryQuestion": "Vicar 支持哪些平台",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "config/vicar.example.json",
+     "symbol": "destinations qq/mc/ha"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community",
+     "note": "三平台绑定各自独立"
+    }
+   ]
+  },
+  {
+   "index": 22,
+   "primaryQuestion": "Vicar 支持QQ私聊吗",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/gateway.go + qq/adapter.go",
+     "note": "仅群 @ 消息 intent；QQ 平台侧私聊能力无法核实 → 缺口"
+    }
+   ]
+  },
+  {
+   "index": 23,
+   "primaryQuestion": "怎么继续上一轮对话",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal_context.go",
+     "symbol": "接着问/继续问/follow-up 前缀与引用定位"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "topics 256/3 轮/10 分钟"
+    }
+   ]
+  },
+  {
+   "index": 24,
+   "primaryQuestion": "Vicar 上下文保留多久",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "portalTopics 常量：内存、无重启持久化"
+    }
+   ]
+  },
+  {
+   "index": 25,
+   "primaryQuestion": "找不到这段对话的上下文。请补充背景后重新 @Vicar。",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal_context.go:37",
+     "symbol": "文案原文"
+    }
+   ]
+  },
+  {
+   "index": 26,
+   "primaryQuestion": "当前有多个话题。请引用你想继续的那条 Vicar 回复，再 @Vicar 提问。",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal_context.go:41",
+     "symbol": "文案原文"
+    }
+   ]
+  },
+  {
+   "index": 27,
+   "primaryQuestion": "这个话题正在处理，或聊天请求过多。请稍后再试。",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal_context.go:45",
+     "symbol": "文案原文"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "slots=4、5 次/滚动分钟"
+    }
+   ]
+  },
+  {
+   "index": 28,
+   "primaryQuestion": "暂时无法将问题加入队列，请稍后重新发送。",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 2,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go:70",
+     "symbol": "文案原文"
+    }
+   ]
+  },
+  {
+   "index": 29,
+   "primaryQuestion": "Samuel Portal Chat 暂时无法回答，请稍后再试。",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go:135",
+     "symbol": "文案原文"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "bridgeapi.Client(125*time.Second)"
+    }
+   ]
+  },
+  {
+   "index": 30,
+   "primaryQuestion": "群里提问有次数限制吗",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "5 次/分钟"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/community.go",
+     "symbol": "4 次/15 秒"
+    }
+   ]
+  },
+  {
+   "index": 31,
+   "primaryQuestion": "一个问题最多能写多少字",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridge/store.go:59",
+     "symbol": "RuneCountInString>500 丢弃"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:250",
+     "symbol": "invalidQuestion 1–4000"
+    }
+   ]
+  },
+  {
+   "index": 32,
+   "primaryQuestion": "Vicar 的回复会被截断吗",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/adapter.go",
+     "symbol": "出站 >500 rune 截为 499+…，< 转 ＜，控制符转空格，Markdown 转义"
+    }
+   ]
+  },
+  {
+   "index": 33,
+   "primaryQuestion": "Vicar 回答要等多久",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go",
+     "symbol": "Client 125s"
+    },
+    {
+     "repo": "Vicar",
+     "path": "bridge/bridge.go:49",
+     "symbol": "Client(2500*time.Millisecond)"
+    },
+    {
+     "repo": "Vicar",
+     "path": "bridge",
+     "note": "命令回复 30s 过期"
+    }
+   ]
+  },
+  {
+   "index": 34,
+   "primaryQuestion": "深度思考怎么用",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/small_talk.go:15",
+     "symbol": "smallTalkDirective 正则：请深度/入思考|分析|推理、详细推理、deep thinking，须句首带冒号/逗号"
+    }
+   ]
+  },
+  {
+   "index": 35,
+   "primaryQuestion": "vicar 帮助",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 7,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/panel.go",
+     "symbol": "按钮构造 + hint「请手动 @机器人并输入 {command}」"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "L7 面板/帮助/菜单"
+    }
+   ]
+  },
+  {
+   "index": 36,
+   "primaryQuestion": "/bb 还能用吗",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "/bb 仍可用；L85「SDK 会将旧面板链接跳到 /vicar 并保留票据」"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/config.go:89",
+     "symbol": "/vicar 与 /botbridge 路径均合法"
+    }
+   ]
+  },
+  {
+   "index": 37,
+   "primaryQuestion": "/mc status",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridge/bridge.go",
+     "symbol": "mc status 两词判定+去行首 /；L254「MC 状态」标签与 unavailable 文案"
+    }
+   ]
+  },
+  {
+   "index": 38,
+   "primaryQuestion": "/ha status",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridge/bridge.go",
+     "symbol": "ha status 两词判定"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "HA 状态探测项描述"
+    },
+    {
+     "repo": "Vicar",
+     "path": "monitor/monitor.go",
+     "symbol": "profile.Reply 渲染"
+    }
+   ]
+  },
+  {
+   "index": 39,
+   "primaryQuestion": "暂时无法取得服务状态，请稍后查询。",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:56",
+     "symbol": "statusUnavailable 原文"
+    },
+    {
+     "repo": "Vicar",
+     "path": "bridge",
+     "note": "队列 30s 过期"
+    }
+   ]
+  },
+  {
+   "index": 40,
+   "primaryQuestion": "一条消息能写好几个指令吗",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridge/bridge.go",
+     "symbol": "含 \\r\\n 丢弃；两词状态命令；其余进问答"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal_context.go",
+     "note": "单话题处理中提示"
+    }
+   ]
+  },
+  {
+   "index": 41,
+   "primaryQuestion": "重复发同一个问题会怎样",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/community.go:180",
+     "symbol": "key(instance,group,event.ID) 幂等"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/community.go:171-178",
+     "symbol": "4/15s 静默吞掉"
+    }
+   ]
+  },
+  {
+   "index": 42,
+   "primaryQuestion": "@ 别人算不算 @ 机器人",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "bot/portal.go:61-65",
+     "symbol": "AdmitMention：event.Quoted 引用定位、引用行不入队、指令丢弃"
+    },
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/events.go",
+     "note": "@ 标签剥离"
+    }
+   ]
+  },
+  {
+   "index": 43,
+   "primaryQuestion": "机器人掉线了会补发吗",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/gateway.go:51-53",
+     "symbol": "重连指数退避封顶 30s"
+    },
+    {
+     "repo": "Vicar",
+     "path": "bridge",
+     "note": "命令回复 30s / 主动消息 2min TTL，无补发"
+    }
+   ]
+  },
+  {
+   "index": 44,
+   "primaryQuestion": "机器人在群里主动发几条消息",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/adapter.go",
+     "symbol": "主动消息 2 条/群/分钟、队列 64、Retry-After: 2、429 botbridge_capacity_reached"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/chat.go:163",
+     "symbol": "同错误码"
+    }
+   ]
+  },
+  {
+   "index": 45,
+   "primaryQuestion": "回答很机械像模板",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md",
+     "symbol": "规则引擎本地回复"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/pybot_faq.go",
+     "symbol": "FAQ 命中原文返回"
+    }
+   ]
+  },
+  {
+   "index": 46,
+   "primaryQuestion": "怎么让机器人说英文",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/community.go",
+     "symbol": "groups locale 默认 zh"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "note": "locale Cookie"
+    }
+   ]
+  },
+  {
+   "index": 47,
+   "primaryQuestion": "Vicar 的指令要用中文还是英文",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/community.go",
+     "symbol": "parseCommand 别名表：帮助/help、菜单/menu、绑定/bind、确认/confirm、解绑/unlink、皮肤/skin、同步/sync、喊话/shout、私聊/whisper，前缀 vicar|bb"
+    }
+   ]
+  },
+  {
+   "index": 48,
+   "primaryQuestion": "机器人不回复我引用发送的图片",
+   "domain": "Vicar 与 QQ",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/events.go",
+     "symbol": "非纯文本/附件丢弃"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "GIF 短期链接"
+    }
+   ]
+  },
+  {
+   "index": 49,
+   "primaryQuestion": "怎么绑定账号",
+   "domain": "账号和服务器",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "绑定流程/口令 10 分钟"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:31",
+     "symbol": "bindingLink 原文"
+    },
+    {
+     "repo": "live-check",
+     "path": "https://auth.mcnb.dev",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 50,
+   "primaryQuestion": "绑定口令无效或已过期",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:32-33",
+     "symbol": "invalidCode/invalidCodeLinked 原文"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "一次性、10 分钟、以网页显示为准"
+    }
+   ]
+  },
+  {
+   "index": 51,
+   "primaryQuestion": "为什么要登录别的 Armorial 账号",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/chat.go:308",
+     "symbol": "403 insufficient_auth_level"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/locales/zh-CN.json:18",
+     "symbol": "wrongAccount「请登录你的 {{platform}} 已绑定的 Armorial 账号。」"
+    }
+   ]
+  },
+  {
+   "index": 52,
+   "primaryQuestion": "怎么解绑",
+   "domain": "账号和服务器",
+   "questionCount": 6,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:38",
+     "symbol": "unlinked 原文"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/pages/Vicar.tsx:131",
+     "symbol": "DELETE /bindings/me"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/locales/zh-CN.json:29",
+     "symbol": "unlinked"
+    }
+   ]
+  },
+  {
+   "index": 53,
+   "primaryQuestion": "一个账号能绑几个QQ",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "一对一绑定"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:35",
+     "symbol": "accountTaken 原文"
+    }
+   ]
+  },
+  {
+   "index": 54,
+   "primaryQuestion": "重复发 /vicar 绑定 会怎样",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community",
+     "symbol": "bind 票据生成：同一发送者仅保留一条待发绑定，重发覆盖"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:31",
+     "symbol": "bindingLink 原文"
+    }
+   ]
+  },
+  {
+   "index": 55,
+   "primaryQuestion": "Vicar 网页面板地址",
+   "domain": "账号和服务器",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "config/vicar.example.json",
+     "symbol": "accounts.panelURL=https://auth.mcnb.dev/vicar"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/locales/zh-CN.json:5",
+     "symbol": "signIn「登录 Armorial」"
+    }
+   ]
+  },
+  {
+   "index": 56,
+   "primaryQuestion": "网页面板能做什么",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/pages/Vicar.tsx",
+     "symbol": "面板：口令确认/解绑/悄悄话表单 200 字"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md"
+    }
+   ]
+  },
+  {
+   "index": 57,
+   "primaryQuestion": "怎么查看我的皮肤",
+   "domain": "账号和服务器",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md:25",
+     "symbol": "GIF 10 分钟、可转发、免登录"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:43",
+     "symbol": "noSkin 原文前半"
+    }
+   ]
+  },
+  {
+   "index": 58,
+   "primaryQuestion": "没有默认角色",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:37",
+     "symbol": "bindingCompleteNoProfile「创建 Minecraft 角色后即可预览皮肤」"
+    }
+   ]
+  },
+  {
+   "index": 59,
+   "primaryQuestion": "悄悄话怎么用",
+   "domain": "账号和服务器",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md:25",
+     "symbol": "私聊链接 5 分钟"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/pages/Vicar.tsx",
+     "symbol": "正文 ≤200"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/chat.go:293,306",
+     "symbol": "botbridge_whisper_expired"
+    }
+   ]
+  },
+  {
+   "index": 60,
+   "primaryQuestion": "游戏喊话怎么用",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:53",
+     "symbol": "shoutQueued 原文"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:25-26",
+     "symbol": "bindFirst/chatDisabled 原文"
+    }
+   ]
+  },
+  {
+   "index": 61,
+   "primaryQuestion": "Minecraft 里怎么往群里发消息",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-MC",
+     "path": "src/main/java/io/github/corematch/vicar/VicarPlugin.java:218",
+     "symbol": "「当前 Minecraft 服务器未开启互喊。」"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "symbol": "/vicar qq|telegram|discord 1–200 字"
+    }
+   ]
+  },
+  {
+   "index": 62,
+   "primaryQuestion": "该玩家当前不在线，请核对玩家名。",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:54",
+     "symbol": "playerOffline 原文"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community",
+     "symbol": "playerPattern ^[A-Za-z0-9_]{1,16}$"
+    }
+   ]
+  },
+  {
+   "index": 63,
+   "primaryQuestion": "本群未开启 Minecraft 互喊。",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:26",
+     "symbol": "chatDisabled 原文"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md:3",
+     "symbol": "互喊默认关闭、只转发 Vicar 指令"
+    }
+   ]
+  },
+  {
+   "index": 64,
+   "primaryQuestion": "消息太多，请稍后再试。",
+   "domain": "账号和服务器",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/chat.go:217",
+     "symbol": "pending>=16 → errRelayBusy"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:52",
+     "symbol": "chatBusy 原文"
+    }
+   ]
+  },
+  {
+   "index": 65,
+   "primaryQuestion": "Minecraft 聊天暂未连接，请稍后再试。",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/messages.go:51",
+     "symbol": "chatOffline 原文"
+    }
+   ]
+  },
+  {
+   "index": 66,
+   "primaryQuestion": "怎么进服",
+   "domain": "账号和服务器",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "live-check",
+     "path": "auth.mcnb.dev / wiki.mcnb.dev / mcnb.dev",
+     "symbol": "200"
+    },
+    {
+     "repo": "HRPAuth-Wiki",
+     "path": "deploy/vicar.md",
+     "note": "进服 IP/准入属非公开信息 → 缺口"
+    }
+   ]
+  },
+  {
+   "index": 67,
+   "primaryQuestion": "客户端用什么",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "live-check",
+     "path": "github.com/CoreMatch/SamuelClient",
+     "symbol": "200"
+    },
+    {
+     "repo": "SamuelPortal-References",
+     "path": "content/config/projects.json",
+     "symbol": "SamuelClient/Wails/Yggdrasil 关系"
+    }
+   ]
+  },
+  {
+   "index": 68,
+   "primaryQuestion": "权限不够是什么意思",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "src/locales/zh-CN.json:18,20",
+     "symbol": "wrongAccount/unavailable 原文"
+    },
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community/chat.go:308"
+    }
+   ]
+  },
+  {
+   "index": 69,
+   "primaryQuestion": "旧的16位口令还能用吗",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-Armorial",
+     "path": "community",
+     "symbol": "口令校验：8 位数字新格式；16 位旧格式 ^[A-Za-z0-9_-]{16}$ 兼容（claim 接口实现）"
+    }
+   ]
+  },
+  {
+   "index": 70,
+   "primaryQuestion": "绑定后 QQ 换人了怎么办",
+   "domain": "账号和服务器",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar-QQ",
+     "path": "qq/adapter.go + qq/events.go",
+     "symbol": "member_openid 作为 sender 身份，跨群不同"
+    }
+   ]
+  },
+  {
+   "index": 71,
+   "primaryQuestion": "门户聊天记录存在哪里",
+   "domain": "门户聊天",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "components/storage + tests/storage.test.ts",
+     "symbol": "键 samuel-portal-chat-v1；30 会话/80 条/100 万字符/标题 48"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "docs/go-migration-runbook.md",
+     "symbol": "服务器不存对话"
+    }
+   ]
+  },
+  {
+   "index": 72,
+   "primaryQuestion": "提问会发到模型吗",
+   "domain": "门户聊天",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json",
+     "symbol": "PrivacyDialog.*"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/remote.go",
+     "symbol": "按需抓取公开链接"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/research.go"
+    }
+   ]
+  },
+  {
+   "index": 73,
+   "primaryQuestion": "怎么清空聊天记录",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "components/chat-portal.tsx",
+     "symbol": "重命名/删除/清空/导出 Markdown+JSON"
+    }
+   ]
+  },
+  {
+   "index": 74,
+   "primaryQuestion": "门户能上传文件吗",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "symbol": "body 32768；历史取最后 20 条"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:246",
+     "symbol": "bodyTooLarge"
+    }
+   ]
+  },
+  {
+   "index": 75,
+   "primaryQuestion": "门户提问字数上限",
+   "domain": "门户聊天",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:250,246",
+     "symbol": "invalidQuestion/bodyTooLarge 原文"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "components/chat-portal.tsx",
+     "symbol": ">3500 计数"
+    }
+   ]
+  },
+  {
+   "index": 76,
+   "primaryQuestion": "门户有频率限制吗",
+   "domain": "门户聊天",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "symbol": "20/min、并发 5"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:244-245",
+     "symbol": "tooManyRequests/busy 原文"
+    }
+   ]
+  },
+  {
+   "index": 77,
+   "primaryQuestion": "生成超时，请稍后重试。",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "symbol": "120s ctx"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:254",
+     "symbol": "timeout 原文"
+    }
+   ]
+  },
+  {
+   "index": 78,
+   "primaryQuestion": "门户能停止生成吗",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "components/chat-portal.tsx",
+     "symbol": "停止生成/重新回答"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:132",
+     "symbol": "retryDivider「已重新回答，旧内容已保留」"
+    }
+   ]
+  },
+  {
+   "index": 79,
+   "primaryQuestion": "深度思考按钮不见了",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "components/chat-portal.tsx:1211",
+     "symbol": "health.answerRouting.pyBotEnabled 条件渲染"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "answerRouting.pyBotEnabled=true"
+    }
+   ]
+  },
+  {
+   "index": 80,
+   "primaryQuestion": "PyBot 是什么",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md",
+     "symbol": "定位、OpenAI 兼容、127.0.0.1:2801、模型名 pybot"
+    },
+    {
+     "repo": "live-check",
+     "path": "github.com/SamuelCheston/pybot2openai",
+     "symbol": "200"
+    }
+   ]
+  },
+  {
+   "index": 81,
+   "primaryQuestion": "什么是 FAQ 分流",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/pybot_faq.go",
+     "symbol": "超时 1s、escalate_model 判定"
+    },
+    {
+     "repo": "pybot2openai",
+     "path": "faq.go",
+     "symbol": "faqKey/loadFAQ"
+    }
+   ]
+  },
+  {
+   "index": 82,
+   "primaryQuestion": "escalate_model 是什么",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "faq.go + README.md",
+     "symbol": "未命中返回 tool_calls，arguments={}"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/pybot_faq.go",
+     "symbol": "faq-miss 计数"
+    }
+   ]
+  },
+  {
+   "index": 83,
+   "primaryQuestion": "FAQ 匹配规则是什么",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "faq.go",
+     "symbol": "faqKey：TrimSpace→TrimRightFunc(空白+?!。？！.)→Fields 折叠→ToLower；句中标点保留"
+    }
+   ]
+  },
+  {
+   "index": 84,
+   "primaryQuestion": "模型服务尚未配置，请联系门户主人。",
+   "domain": "门户聊天",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go:353",
+     "symbol": "503 modelUnconfigured"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:253",
+     "symbol": "原文"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "modelMode 字段"
+    }
+   ]
+  },
+  {
+   "index": 85,
+   "primaryQuestion": "资料暂时无法读取，请稍后再试。",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go:358,363",
+     "symbol": "500 skillUnavailable/referencesUnavailable"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:251-252",
+     "symbol": "原文"
+    }
+   ]
+  },
+  {
+   "index": 86,
+   "primaryQuestion": "访客模型设置已移除。请刷新页面，使用站点配置的模型。",
+   "domain": "门户聊天",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go:307",
+     "symbol": "遗留模型设置拒答原文"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json",
+     "note": "legacy 拒答文案"
+    }
+   ]
+  },
+  {
+   "index": 87,
+   "primaryQuestion": "模型没有返回内容。可以点重试再问一次。",
+   "domain": "门户聊天",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:160,189",
+     "symbol": "emptyAnswer 原文（两处键）"
+    }
+   ]
+  },
+  {
+   "index": 88,
+   "primaryQuestion": "网络已断开。恢复连接后再发送或重试。",
+   "domain": "门户聊天",
+   "questionCount": 3,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:171",
+     "symbol": "offline 原文"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "components/chat-portal.tsx",
+     "symbol": "离线重试保留输入、本地历史"
+    }
+   ]
+  },
+  {
+   "index": 89,
+   "primaryQuestion": "正在打开个人门户…",
+   "domain": "门户聊天",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json",
+     "symbol": "Server.* 加载占位「正在打开个人门户…」"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "ok:true 判据"
+    }
+   ]
+  },
+  {
+   "index": 90,
+   "primaryQuestion": "门户的回答为什么不带引用和来源",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/skill + docs/go-migration-runbook.md",
+     "symbol": "第一人称、无引用编号/免责声明的输出规则"
+    }
+   ]
+  },
+  {
+   "index": 91,
+   "primaryQuestion": "门户提示这是本地 Mock 回答",
+   "domain": "门户聊天",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:261-262",
+     "symbol": "mock answer/noEvidence 原文"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "symbol": "s.config.Mock"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "modelMode=live 当前生产"
+    }
+   ]
+  },
+  {
+   "index": 92,
+   "primaryQuestion": "门户健康检查地址",
+   "domain": "运维（可公开部分）",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/health.go",
+     "symbol": "字段列表"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "2026-12-13 实测 200；ok/buildId/referenceVersion/referenceCount/modelMode/answerRouting.pyBotEnabled 逐一存在"
+    }
+   ]
+  },
+  {
+   "index": 93,
+   "primaryQuestion": "Vicar 服务的健康检查",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "Vicar",
+     "path": "bridgeapi/http.go:181-189",
+     "symbol": "GET /healthz、/readyz；Failure 503 botbridge_unavailable；Success 封装 {success,data}（http.go:150）"
+    },
+    {
+     "repo": "Vicar-QQ",
+     "path": "config/vicar.example.json",
+     "note": "本机运维端口示例值"
+    }
+   ]
+  },
+  {
+   "index": 94,
+   "primaryQuestion": "门户问答用的是哪个模型",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/config.go",
+     "symbol": "ROUTER_T0_*/ROUTER_T2_*"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:256",
+     "symbol": "debugModel「当前消息已分流到 {model}。」"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "modelTarget 为公开字段，值易变不写死"
+    }
+   ]
+  },
+  {
+   "index": 95,
+   "primaryQuestion": "门户的资料库多久更新一次",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/remote.go:490 + research.go:419",
+     "symbol": "24h 为远程证据缓存 TTL；资料包同步周期由部署定时器配置（runbook），生产实时性无法承诺 → 缺口"
+    },
+    {
+     "repo": "live-check",
+     "path": "/api/health",
+     "symbol": "referenceVersion/referenceSync 可读"
+    }
+   ]
+  },
+  {
+   "index": 96,
+   "primaryQuestion": "怎么自己跑 PyBot 服务",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md",
+     "symbol": "Go 1.26+/uv/Python 3.12+、uv sync、/docs；未知模型 404/参数 400"
+    },
+    {
+     "repo": "pybot2openai",
+     "path": "main",
+     "symbol": "-host/-port/-allow-host flags；冷启动实测约 2.9s"
+    }
+   ]
+  },
+  {
+   "index": 97,
+   "primaryQuestion": "怎么给 PyBot 配 FAQ",
+   "domain": "运维（可公开部分）",
+   "questionCount": 5,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "faq.go",
+     "symbol": "PYBOT_FAQ_FILE"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/answer_routing.go:40",
+     "symbol": "「ROUTER_PYBOT_FAQ requires ROUTER_PYBOT_BASE_URL」原文"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/config.go",
+     "symbol": "ROUTER_PYBOT_BASE_URL"
+    }
+   ]
+  },
+  {
+   "index": 98,
+   "primaryQuestion": "FAQ 文件写错会怎样",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "faq.go",
+     "symbol": "loadFAQ fatal 文案：parse FAQ / must contain at least one entry / needs questions and an answer / empty or conflicting question"
+    }
+   ]
+  },
+  {
+   "index": 99,
+   "primaryQuestion": "FAQ 查询超时多久",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/pybot_faq.go",
+     "symbol": "time.Second 超时、fallback 计数"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/route_audit.go:139-150",
+     "symbol": "pybot-fallback 标签"
+    }
+   ]
+  },
+  {
+   "index": 100,
+   "primaryQuestion": "PyBot 服务过载怎么办",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md",
+     "symbol": "8 请求含排队 503、60s 504、工作进程重建丢缓存"
+    }
+   ]
+  },
+  {
+   "index": 101,
+   "primaryQuestion": "PyBot 的请求限制是多少",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md",
+     "symbol": "2 MiB/129 条/8192/65536 + 错误文案 empty or oversized message…"
+    }
+   ]
+  },
+  {
+   "index": 102,
+   "primaryQuestion": "PyBot 支持哪些接口",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md + openapi.json",
+     "symbol": "/v1/models、/v1/chat/completions、/docs；无 Responses API"
+    },
+    {
+     "repo": "pybot2openai",
+     "path": "api_test.go",
+     "symbol": "参数 400 用例"
+    }
+   ]
+  },
+  {
+   "index": 103,
+   "primaryQuestion": "PyBot 会把回复记到服务器吗",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "pybot2openai",
+     "path": "README.md",
+     "symbol": "64 快照、5 分钟、内存不写盘、重建丢失"
+    }
+   ]
+  },
+  {
+   "index": 104,
+   "primaryQuestion": "门户问答分档是什么",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/answer_routing.go",
+     "symbol": "档位/规则模式签名密钥/ROUTER_MODE"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/route_audit.go",
+     "symbol": "routing-off 等标签"
+    }
+   ]
+  },
+  {
+   "index": 105,
+   "primaryQuestion": "当前消息已分流到 是什么意思",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:256 + internal/portal/config.go",
+     "symbol": "ROUTER_DEBUG 时 debugModel 行"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/answer_routing.go",
+     "symbol": "调试句不入历史"
+    }
+   ]
+  },
+  {
+   "index": 106,
+   "primaryQuestion": "门户的分流审计面板是什么",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go",
+     "symbol": "routeAuditPath=/admin/routing 仅 ROUTER_AUDIT_PAIRING_CODE 设置时注册"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/route_audit_access.go:25,158",
+     "symbol": "auditPairingLimit=3「连续三次输入错误，配对功能已锁定。」"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/route_audit.go",
+     "symbol": "档位筛选集合 PyBot,T0,T1,T2,default,mock",
+     "note": "内部管理入口，答案已限定受众"
+    }
+   ]
+  },
+  {
+   "index": 107,
+   "primaryQuestion": "门户界面里转圈的文字是什么",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "messages/zh-CN.json:156 + pending.*",
+     "symbol": "waiting0「我还在想，稍等一下。」及按问题类型/轮次轮换文案"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/retrieval_rules.go:34",
+     "symbol": "比较/排查/原因/步骤/历史分类"
+    }
+   ]
+  },
+  {
+   "index": 108,
+   "primaryQuestion": "门户能问项目无关的问题吗",
+   "domain": "运维（可公开部分）",
+   "questionCount": 4,
+   "sources": [
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/small_talk.go",
+     "symbol": "isSmallTalk 计分与 PyBot small-talk 路径"
+    },
+    {
+     "repo": "SamuelPortal-Chat-Go",
+     "path": "internal/portal/server.go:259-381",
+     "symbol": "分流顺序"
+    }
+   ]
+  }
+ ]
+}
