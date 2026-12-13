@@ -44,6 +44,7 @@ type experimentOptions struct {
 
 type chatRequest struct {
 	Experiment *experimentOptions `json:"pybot_experiment"`
+	PyBotMode  string             `json:"pybot_mode"`
 	Model      string
 	Messages   []struct {
 		Role    string
@@ -81,6 +82,12 @@ func parse(data []byte) (chatRequest, error) {
 	}
 	if r.Experiment == nil && r.ToolChoice == "auto" && len(r.Tools) == 0 {
 		return r, errors.New("auto tool choice requires the escalation tool")
+	}
+	if r.Experiment != nil && r.PyBotMode != "" {
+		return r, errors.New("pybot_mode and pybot_experiment are mutually exclusive")
+	}
+	if r.PyBotMode != "" && r.PyBotMode != hybridChat && r.PyBotMode != hybridFAQ {
+		return r, errors.New("pybot_mode must be chat or faq")
 	}
 	return r, nil
 }

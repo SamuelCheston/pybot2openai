@@ -32,7 +32,7 @@
               "application/json": {},
               "text/event-stream": {}
             },
-            "description": "Chat completion or SSE stream. Experiment responses return FAQ, round candidates and final content separately. Streaming deltas use pybot_faq, pybot_round, pybot_debug, pybot_status, and content. Non-streaming message fields use pybot_faq, pybot_rounds, pybot_debug, pybot_status, and content."
+            "description": "Chat completion or SSE stream. Experiment responses return round candidates and final content. With FAQ enabled, FAQ-backed replies participate in candidate selection. Streaming deltas use pybot_round, pybot_debug, pybot_status, and content. Non-streaming message fields use pybot_rounds, pybot_debug, pybot_status, and content. Hybrid requests (pybot_mode) report every round through pybot_round or message.pybot_rounds and keep the escalation tool exclusive with the final answer."
           },
           "400": {
             "description": "Invalid request"
@@ -85,10 +85,11 @@
         "type": "object", "additionalProperties": false,
         "required": ["model", "messages"],
         "properties": {
-          "model": {"type": "string", "description": "pybot, pybot-thinking, or pybot-deep-thinking. Thinking models require pybot_experiment.", "example": "pybot"},
+          "model": {"type": "string", "description": "pybot, pybot-thinking, or pybot-deep-thinking. Thinking models require pybot_experiment or pybot_mode.", "example": "pybot"},
           "pybot_experiment": {"type": "object", "additionalProperties": false, "properties": {
-            "faq": {"type": "boolean"}, "debug": {"type": "boolean"}
+            "faq": {"type": "boolean", "description": "Enable the FAQ response module for each PyBot round."}, "debug": {"type": "boolean"}
           }},
+          "pybot_mode": {"enum": ["chat", "faq", null], "description": "Hybrid routing. chat answers with PyBot rules and no FAQ or tools; faq answers only with an adopted FAQ reply that covers the whole request and otherwise returns escalate_model. Mutually exclusive with pybot_experiment and shared by pybot, pybot-thinking and pybot-deep-thinking."},
           "messages": {
             "type": "array", "minItems": 1, "maxItems": 129,
             "items": {

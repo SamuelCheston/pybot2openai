@@ -35,6 +35,10 @@ func router(reply generate, allowedHosts ...string) *gin.Engine {
 }
 
 func routerWithExperiment(reply generate, experiment generateExperiment, allowedHosts ...string) *gin.Engine {
+	return routerWithHybrid(reply, experiment, nil, allowedHosts...)
+}
+
+func routerWithHybrid(reply generate, experiment generateExperiment, hybrid generateHybrid, allowedHosts ...string) *gin.Engine {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { fail(c, 500, "server_error", nil, "Internal server error.") }))
@@ -65,7 +69,7 @@ func routerWithExperiment(reply generate, experiment generateExperiment, allowed
 		}
 		c.JSON(200, model(id))
 	})
-	r.POST("/v1/chat/completions", func(c *gin.Context) { chat(c, reply, experiment) })
+	r.POST("/v1/chat/completions", func(c *gin.Context) { chat(c, reply, experiment, hybrid) })
 	r.StaticFS("/swagger", http.FS(swagger.FS))
 	r.GET("/docs", func(c *gin.Context) {
 		c.Data(200, "text/html; charset=utf-8", []byte(`<!DOCTYPE html><title>PyBot API</title>
@@ -77,7 +81,7 @@ func routerWithExperiment(reply generate, experiment generateExperiment, allowed
 	return r
 }
 
-func chat(c *gin.Context, reply generate, experiment generateExperiment) {
+func chat(c *gin.Context, reply generate, experiment generateExperiment, hybrid generateHybrid) {
 	data, err := io.ReadAll(http.MaxBytesReader(c.Writer, c.Request.Body, 2<<20))
 	if err != nil {
 		fail(c, 400, "invalid_request", nil, "Cannot read request body (limit 2 MiB).")
@@ -103,6 +107,14 @@ func chat(c *gin.Context, reply generate, experiment generateExperiment) {
 			return
 		}
 		chatExperiment(c, req, input, prompt, experiment)
+		return
+	}
+	if req.PyBotMode != "" {
+		if hybrid == nil {
+			fail(c, 503, "unavailable", nil, "PyBot hybrid routing is unavailable.")
+			return
+		}
+		chatHybrid(c, req, input, prompt, hybrid)
 		return
 	}
 	if req.Model != "pybot" {

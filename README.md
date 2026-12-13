@@ -38,12 +38,14 @@ curl -N http://127.0.0.1:2801/v1/chat/completions \
 | 文件 | 职责 |
 | --- | --- |
 | `main.go` | 监听本机端口、准备运行环境、处理退出信号 |
-| `experiment.go` | 开发档位、逐轮候选、独立 FAQ 和分块输出 |
+| `experiment.go` | 开发档位、逐轮候选和分块输出 |
 | `api.go` | Gin 路由、OpenAI 响应、SSE、错误处理、Swagger UI |
 | `openapi.json` | 交互文档和运行时请求校验共用的 OpenAPI 3.1 定义 |
 | `chat.go` | Google JSON Schema 校验、对话整理、tiktoken-go 分词和截断 |
 | `worker.go` | 子进程管理、并发限制、超时和取消 |
 | `worker.py` | 调用 PyBot、恢复历史和缓存记忆 |
+| `faq.py` | 检索 FAQ 资料并组织 PyBot 回答候选 |
+| `hybrid.go` | 混合模式的选档、轮次、FAQ 约束与交接 |
 | `api_test.go` | Go 单元测试和官方 OpenAI Go SDK 集成测试 |
 
 Go 用标准输入输出与常驻 Python 进程交换逐行 JSON。Python 不监听端口。每次调用请带上完整的对话历史。Go SDK 多轮和流式调用示例见 [TestWorkerSDK](api_test.go)。
@@ -71,13 +73,27 @@ Go 用标准输入输出与常驻 Python 进程交换逐行 JSON。Python 不监
 ]
 ```
 
-比较问句时忽略大小写、多余空白和句末常见标点。命中时返回配置里的答案。未命中时，声明了 `tools: [{"type":"function","function":{"name":"escalate_model"}}]` 的请求会收到 `tool_calls`，`arguments` 为字符串 `"{}"`。`tool_choice: "none"` 或省略 `tools` 时，未命中的问题继续交给 PyBot 处理。函数调用只是交接信号，由调用方选择接手模型。
+FAQ 在启动时加载进 Python。PyBot 的 `portal_faq` 模块用中英文常见改述和相关词查找条目。问某一个地址时，它可以从多链接条目中提取相关链接。多个独立子问都有资料支撑时，它按提问顺序组织回答。匹配证据不足或条目难以区分时，继续由 PyBot 的其他规则处理。
+
+普通请求如果声明了 `escalate_model` 且允许工具调用，未采用 FAQ 候选时会收到无参数的 `tool_calls`。交接由调用方执行。省略工具或指定 `tool_choice: "none"` 时，会收到 PyBot 的回复。
+
+## 混合模式
+
+传入 `"pybot_mode":"chat"` 或 `"pybot_mode":"faq"` 启用混合模式。三档模型共用该字段，与 `pybot_experiment` 互斥；省略该字段的请求保持原有行为。
+
+- `chat` 关闭 FAQ 模块并忽略工具，只返回 PyBot 的规则回复。多轮时按分句分别回答并按提问顺序合并。
+- `faq` 启用 FAQ 模块。只有 `portal_faq` 采用的答案覆盖整个请求时才返回正文；未加载、无命中、覆盖不足和多轮答案冲突都返回唯一的无参 `escalate_model`，正文为空。尝试只使用保留原意的同义问法，不拆分条件。
+- 轮数按模型取 `pybot` 一次、`pybot-thinking` 最多三轮、`pybot-deep-thinking` 最多八轮，不为跑满次数重复相同输入。每轮沿用 60 秒单次超时。
+
+流式响应由 `pybot_round` 发送每轮结果与候选，由 `content` 发送最终正文，交接时发送 `tool_calls`。非流式响应在 message 内提供 `pybot_rounds`。交接工具与最终答案互斥。
+
+FAQ 匹配会保留问题对象：问题里出现的专有名词既不在命中的问法里、也不在答案里时，视为跨对象替换，不采用该条目。
 
 ## 三档开发协议
 
-传入 `"pybot_experiment":{"faq":true,"debug":false}` 启用开发协议。`pybot` 执行一次原句，`pybot-thinking` 最多三轮，`pybot-deep-thinking` 最多八轮。FAQ 命中仍会运行 PyBot。开发请求会忽略交接工具与请求中的回答截断参数。只将最终正文作为下一轮 assistant 历史。
+传入 `"pybot_experiment":{"faq":true,"debug":false}` 启用开发协议。`pybot` 执行一次原句，`pybot-thinking` 最多三轮，`pybot-deep-thinking` 最多八轮。`faq: true` 为各轮启用 FAQ 规则。获选的 FAQ 回复进入该轮及最终正文。开发请求会忽略交接工具与请求中的回答截断参数。只将最终正文作为下一轮 assistant 历史。
 
-流式响应的 `pybot_faq` 和 `pybot_round` 分片分别包含 FAQ 与实际候选，完成标记分别为 `complete: true` 和 `area: "end"`。最终正文仍通过 `content` 传输，`pybot_status` 报告故障，开启调试后另有 `pybot_debug`。非流式结果在 message 内提供 `pybot_faq`、`pybot_rounds` 和 `content`。开发调用的启动与单次生成阈值只用于诊断。用户取消仍会回收正在执行的工作进程。
+流式响应由 `pybot_round` 发送每轮实际候选，由 `content` 发送最终正文，`pybot_status` 报告故障。调试开启时，`pybot_debug` 包含额外信息，FAQ 候选的模块名为 `portal_faq`。非流式响应在 message 内提供 `pybot_rounds` 和 `content`。开发调用的启动与单次生成阈值只用于诊断。用户取消仍会回收正在执行的工作进程。
 
 ## 记忆和并发
 

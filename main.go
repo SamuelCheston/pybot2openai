@@ -75,7 +75,7 @@ func run(host string, port int, faq []faqEntry, allowedHosts []string) error {
 		return err
 	}
 	srv := &http.Server{
-		Handler:           routerWithExperiment(w.reply, w.experiment, allowedHosts...),
+		Handler:           routerWithHybrid(w.reply, w.experiment, w.hybrid, allowedHosts...),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		IdleTimeout:       90 * time.Second,

@@ -1,0 +1,155 @@
+package main
+
+import (
+	"context"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"github.com/stretchr/testify/require"
+)
+
+func TestHybridModeContract(t *testing.T) {
+	rounds := []hybridRound{{Number: 1, Prompt: "Hello", Reply: "Hi", Module: "greeting", Candidates: []string{"Hi"}, Selected: 0}}
+	answer := func(_ context.Context, input turn, limit int, mode string, emit func(string, any)) (hybridResult, error) {
+		require.Equal(t, "Hello", input.Prompt)
+		require.Equal(t, mode == hybridFAQ, input.FAQ)
+		for _, round := range rounds {
+			emit("round", round)
+		}
+		if mode == hybridFAQ {
+			return hybridResult{Escalate: true}, nil
+		}
+		return hybridResult{Answer: "Hi"}, nil
+	}
+	handler := routerWithHybrid(func(context.Context, turn) (turnResult, error) {
+		return turnResult{Reply: "legacy"}, nil
+	}, nil, answer)
+
+	for _, body := range []string{
+		`{"model":"pybot","messages":[{"role":"user","content":"Hello"}],"pybot_mode":"chat","pybot_experiment":{"faq":true}}`,
+		`{"model":"pybot","messages":[{"role":"user","content":"Hello"}],"pybot_mode":"other"}`,
+	} {
+		require.Equal(t, 400, post(handler, body).Code, body)
+	}
+
+	chat := post(handler, `{"model":"pybot-thinking","messages":[{"role":"user","content":"Hello"}],"pybot_mode":"chat"}`)
+	require.Equal(t, 200, chat.Code, chat.Body.String())
+	var output struct {
+		Model   string
+		Choices []struct {
+			Message map[string]any
+			Finish  string `json:"finish_reason"`
+		}
+	}
+	require.NoError(t, json.Unmarshal(chat.Body.Bytes(), &output))
+	require.Equal(t, "pybot-thinking", output.Model)
+	require.Equal(t, "stop", output.Choices[0].Finish)
+	require.Equal(t, "Hi", output.Choices[0].Message["content"])
+	require.Len(t, output.Choices[0].Message["pybot_rounds"], 1)
+	require.NotContains(t, output.Choices[0].Message, "tool_calls")
+
+	faq := post(handler, `{"model":"pybot-deep-thinking","messages":[{"role":"user","content":"Hello"}],"pybot_mode":"faq","tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}],"tool_choice":"auto"}`)
+	require.Equal(t, 200, faq.Code, faq.Body.String())
+	require.NoError(t, json.Unmarshal(faq.Body.Bytes(), &output))
+	require.Equal(t, "tool_calls", output.Choices[0].Finish)
+	require.Nil(t, output.Choices[0].Message["content"])
+	require.Contains(t, faq.Body.String(), `"arguments":"{}","name":"escalate_model"`)
+	require.Len(t, output.Choices[0].Message["pybot_rounds"], 1)
+
+	streamed := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Hello"}],"pybot_mode":"chat","stream":true}`)
+	require.Equal(t, 200, streamed.Code, streamed.Body.String())
+	require.True(t, strings.HasSuffix(streamed.Body.String(), "data:[DONE]\n\n"))
+	require.Contains(t, streamed.Body.String(), `"pybot_round":{"area":"meta"`)
+	require.Contains(t, streamed.Body.String(), `"content":"Hi"`)
+
+	escalated := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Hello"}],"pybot_mode":"faq","stream":true,"tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}],"tool_choice":"auto"}`)
+	require.Equal(t, 200, escalated.Code, escalated.Body.String())
+	require.Contains(t, escalated.Body.String(), `"finish_reason":"tool_calls"`)
+	require.NotContains(t, escalated.Body.String(), `"content":"Hi"`)
+
+	legacy := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Hello"}]}`)
+	require.Equal(t, 200, legacy.Code, legacy.Body.String())
+	require.Contains(t, legacy.Body.String(), `"content":"legacy"`)
+	require.NotContains(t, legacy.Body.String(), "pybot_rounds")
+}
+
+func TestHybridPromptsKeepTheWholeRequest(t *testing.T) {
+	prompts, clauses := hybridPrompts("你好！我叫小林。讲个笑话吧", 8, hybridChat)
+	require.Equal(t, []string{"你好！我叫小林。讲个笑话吧", "你好！", "我叫小林。", "讲个笑话吧"}, prompts)
+	require.Len(t, clauses, 3)
+
+	prompts, _ = hybridPrompts("官网在哪", 3, hybridFAQ)
+	require.Equal(t, []string{"官网在哪"}, prompts)
+
+	prompts, _ = hybridPrompts("麻烦你告诉我官网在哪", 3, hybridFAQ)
+	require.Equal(t, []string{"麻烦你告诉我官网在哪", "告诉我官网在哪"}, prompts)
+
+	prompts, _ = hybridPrompts("请告诉我官网在哪", 3, hybridFAQ)
+	require.Equal(t, []string{"请告诉我官网在哪"}, prompts)
+}
+
+func TestHybridFAQWithRealPyBot(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires Python and PyBot")
+	}
+	w := newWorker(".venv/bin/python")
+	defer w.close()
+	file := filepath.Join(t.TempDir(), "faq.json")
+	require.NoError(t, os.WriteFile(file, []byte(`[
+		{"questions":["官网在哪","Where is the website"],"answer":"门户主页：https://samuelcheston.com\n经典版项目档案：https://classic.samuelcheston.com"},
+		{"questions":["Vicar 支持哪些平台"],"answer":"Vicar 目前支持 QQ、Telegram、Discord 三个平台。"}
+	]`), 0o600))
+	faq, err := loadFAQ(file)
+	require.NoError(t, err)
+	w.faq = faq
+	require.NoError(t, w.start(t.Context()))
+	handler := routerWithHybrid(w.reply, w.experiment, w.hybrid)
+	const tool = `"tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}],"tool_choice":"auto"`
+
+	for _, tc := range []struct {
+		question, want string
+		escalate       bool
+	}{
+		{"请问你们的官方网站在哪里？", "https://samuelcheston.com", false},
+		{"官网在哪", "https://samuelcheston.com", false},
+		{"麻烦你告诉我官网在哪", "https://samuelcheston.com", false},
+		{"Where is the website for Vicar?", "", true},
+		{"Vicar 的官网在哪", "", true},
+		{"Vicar 2027 年支持哪些平台？", "", true},
+		{"Vicar 不支持哪些平台，为什么？", "", true},
+		{"这个门户是什么？官网在哪？", "", true},
+	} {
+		t.Run(tc.question, func(t *testing.T) {
+			question, err := json.Marshal(tc.question)
+			require.NoError(t, err)
+			response := post(handler, `{"model":"pybot-thinking","messages":[{"role":"user","content":`+string(question)+`}],"pybot_mode":"faq",`+tool+`}`)
+			require.Equal(t, 200, response.Code, response.Body.String())
+			var output struct {
+				Choices []struct {
+					Message map[string]any
+					Finish  string `json:"finish_reason"`
+				}
+			}
+			require.NoError(t, json.Unmarshal(response.Body.Bytes(), &output))
+			choice := output.Choices[0]
+			if tc.escalate {
+				require.Equal(t, "tool_calls", choice.Finish)
+				require.Nil(t, choice.Message["content"])
+				require.Contains(t, response.Body.String(), `"name":"escalate_model"`)
+				require.NotContains(t, response.Body.String(), "samuelcheston.com")
+				return
+			}
+			require.Equal(t, "stop", choice.Finish)
+			require.Contains(t, choice.Message["content"], tc.want)
+			require.NotContains(t, choice.Message, "tool_calls")
+			require.NotEmpty(t, choice.Message["pybot_rounds"])
+		})
+	}
+
+	chat := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"你好"}],"pybot_mode":"chat"}`)
+	require.Equal(t, 200, chat.Code, chat.Body.String())
+	require.NotContains(t, chat.Body.String(), "samuelcheston.com")
+}
