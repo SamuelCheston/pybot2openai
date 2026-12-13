@@ -25,7 +25,10 @@ func post(handler http.Handler, data string) *httptest.ResponseRecorder {
 }
 
 func TestInvalid(t *testing.T) {
-	h := router(func(context.Context, turn) (string, error) { t.Fatal("invalid request reached worker"); return "", nil }, nil)
+	h := router(func(context.Context, turn) (turnResult, error) {
+		t.Fatal("invalid request reached worker")
+		return turnResult{}, nil
+	})
 	for _, suffix := range []string{
 		`"tools":[{"type":"function"}]`, `"n":2`, `"max_tokens":0`, `"stop":""`, `"unknown":1`,
 		`"max_tokens":2,"max_completion_tokens":1`, `"stream_options":{"include_usage":true}`,
@@ -48,7 +51,7 @@ func TestInvalid(t *testing.T) {
 }
 
 func TestModelsHostAllowlist(t *testing.T) {
-	handler := router(nil, nil, "www.lan", "192.168.2.183")
+	handler := router(nil, "www.lan", "192.168.2.183")
 	for host, status := range map[string]int{
 		"localhost:2801":     200,
 		"127.0.0.1:2801":     200,
@@ -64,10 +67,10 @@ func TestModelsHostAllowlist(t *testing.T) {
 }
 
 func TestStream(t *testing.T) {
-	h := router(func(_ context.Context, input turn) (string, error) {
+	h := router(func(_ context.Context, input turn) (turnResult, error) {
 		require.Equal(t, "Hello\nworld", input.Prompt)
-		return "Hello, world", nil
-	}, nil)
+		return turnResult{Reply: "Hello, world"}, nil
+	})
 	w := post(h, `{"model":"pybot","messages":[{"role":"system","content":"ignored"},{"role":"user","content":[{"type":"text","text":"Hello"}]},{"role":"user","content":"world"}],"stream":true,"max_completion_tokens":1}`)
 	require.Equal(t, 200, w.Code)
 	require.True(t, strings.HasPrefix(w.Header().Get("Content-Type"), "text/event-stream"))
@@ -98,7 +101,7 @@ func TestLimits(t *testing.T) {
 
 func TestErrorsBeforeSSE(t *testing.T) {
 	for err, status := range map[error]int{errBusy: 503, context.DeadlineExceeded: 504} {
-		h := router(func(context.Context, turn) (string, error) { return "", err }, nil)
+		h := router(func(context.Context, turn) (turnResult, error) { return turnResult{}, err })
 		w := post(h, `{"model":"pybot","messages":[{"role":"user","content":"hello"}],"stream":true}`)
 		require.Equal(t, status, w.Code)
 		require.True(t, json.Valid(w.Body.Bytes()))
@@ -106,22 +109,29 @@ func TestErrorsBeforeSSE(t *testing.T) {
 }
 
 func TestFAQEscalation(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires Python and PyBot")
+	}
+	w := newWorker(".venv/bin/python")
+	defer w.close()
 	file := filepath.Join(t.TempDir(), "faq.json")
-	require.NoError(t, os.WriteFile(file, []byte(`[{"questions":["官网在哪","Where is the website"],"answer":"https://samuelcheston.com"}]`), 0o600))
+	require.NoError(t, os.WriteFile(file, []byte(`[{"questions":["官网在哪","Where is the website"],"answer":"门户主页：https://samuelcheston.com\n经典版项目档案：https://classic.samuelcheston.com"}]`), 0o600))
 	faq, err := loadFAQ(file)
 	require.NoError(t, err)
-	h := router(func(context.Context, turn) (string, error) {
-		return "small talk", nil
-	}, faq)
+	w.faq = faq
+	h := router(w.reply)
 	const tool = `"tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}]`
 	for _, tc := range []struct {
 		question, options, want string
 	}{
-		{" 官网在哪？！ ", tool, `"content":"https://samuelcheston.com"`},
-		{"WHERE  IS THE WEBSITE?", tool + `,"stream":true`, `"content":"https://samuelch"`},
+		{" 官网在哪？！ ", tool, `"content":"门户主页：https://samuelcheston.com"`},
+		{"WHERE  IS THE WEBSITE?", tool + `,"stream":true`, `"finish_reason":"stop"`},
+		{"我想打开主页，能给我链接吗？", tool, `"content":"门户主页：https://samuelcheston.com"`},
+		{"Could you give me a link to the homepage?", tool, `"content":"门户主页：https://samuelcheston.com"`},
+		{"Where is the website for my bakery?", tool, `"finish_reason":"tool_calls"`},
 		{"官网和管理端分别在哪？", tool, `"finish_reason":"tool_calls"`},
 		{"官网和管理端分别在哪？", tool + `,"stream":true`, `"finish_reason":"tool_calls"`},
-		{"你好", tool + `,"tool_choice":"none"`, `"content":"small talk"`},
+		{"你好", tool + `,"tool_choice":"none"`, `"finish_reason":"stop"`},
 	} {
 		t.Run(tc.question+tc.options, func(t *testing.T) {
 			question, err := json.Marshal(tc.question)
@@ -146,7 +156,7 @@ func TestWorkerSDK(t *testing.T) {
 	defer w.close()
 	ctx := t.Context()
 	require.NoError(t, w.start(ctx))
-	server := httptest.NewServer(router(w.reply, nil))
+	server := httptest.NewServer(router(w.reply))
 	defer server.Close()
 	client := openai.NewClient(option.WithAPIKey("local"), option.WithBaseURL(server.URL+"/v1/"), option.WithMaxRetries(0))
 	models, err := client.Models.List(ctx)
@@ -193,8 +203,8 @@ func TestWorkerSDK(t *testing.T) {
 	require.Nil(t, w.cmd)
 	reply, err := w.reply(ctx, turn{History: [][2]string{{"Hi, I'm Alice", "Welcome!"}}, Prompt: "What's my name?"})
 	require.NoError(t, err)
-	require.Contains(t, reply, "Alice")
+	require.Contains(t, reply.Reply, "Alice")
 	fresh, err := w.reply(ctx, turn{History: [][2]string{}, Prompt: "What's my name?"})
 	require.NoError(t, err)
-	require.NotContains(t, fresh, "Alice")
+	require.NotContains(t, fresh.Reply, "Alice")
 }

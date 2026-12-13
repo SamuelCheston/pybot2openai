@@ -202,12 +202,9 @@ func experimentFragments(text string, send func(int, string)) {
 	}
 }
 
-func chatExperiment(c *gin.Context, req chatRequest, input turn, promptTokens int, generate generateExperiment, faq faqAnswers) {
+func chatExperiment(c *gin.Context, req chatRequest, input turn, promptTokens int, generate generateExperiment) {
 	ctx := c.Request.Context()
-	var faqText string
-	if req.Experiment.FAQ {
-		faqText = faq[faqKey(input.Prompt)]
-	}
+	input.FAQ = req.Experiment.FAQ
 	result := gin.H{"id": "chatcmpl-" + uuid.NewString(), "created": time.Now().Unix(), "model": req.Model}
 	usage := func(text string) gin.H {
 		count, _ := codec.Count(text)
@@ -224,9 +221,6 @@ func chatExperiment(c *gin.Context, req chatRequest, input turn, promptTokens in
 			}
 		})
 		message := gin.H{"role": "assistant", "content": answer, "pybot_rounds": rounds}
-		if faqText != "" {
-			message["pybot_faq"] = faqText
-		}
 		if len(diagnostics) != 0 {
 			message["pybot_debug"] = diagnostics
 		}
@@ -253,12 +247,6 @@ func chatExperiment(c *gin.Context, req chatRequest, input turn, promptTokens in
 		send(result)
 	}
 	delta(gin.H{"role": "assistant", "content": ""}, nil)
-	experimentFragments(faqText, func(i int, part string) {
-		delta(gin.H{"pybot_faq": gin.H{"fragment": i, "text": part}}, nil)
-	})
-	if faqText != "" {
-		delta(gin.H{"pybot_faq": gin.H{"complete": true}}, nil)
-	}
 	type update struct {
 		kind   string
 		value  any

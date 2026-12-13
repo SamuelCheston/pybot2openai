@@ -16,7 +16,7 @@ import (
 	swagger "github.com/swaggo/files/v2"
 )
 
-type generate func(context.Context, turn) (string, error)
+type generate func(context.Context, turn) (turnResult, error)
 
 func fail(c *gin.Context, status int, code string, param any, message string) {
 	kind := "invalid_request_error"
@@ -30,11 +30,11 @@ func unknownModel(c *gin.Context) {
 	fail(c, 404, "model_not_found", "model", "Unknown model. Use pybot, pybot-thinking or pybot-deep-thinking.")
 }
 
-func router(reply generate, faq faqAnswers, allowedHosts ...string) *gin.Engine {
-	return routerWithExperiment(reply, nil, faq, allowedHosts...)
+func router(reply generate, allowedHosts ...string) *gin.Engine {
+	return routerWithExperiment(reply, nil, allowedHosts...)
 }
 
-func routerWithExperiment(reply generate, experiment generateExperiment, faq faqAnswers, allowedHosts ...string) *gin.Engine {
+func routerWithExperiment(reply generate, experiment generateExperiment, allowedHosts ...string) *gin.Engine {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { fail(c, 500, "server_error", nil, "Internal server error.") }))
@@ -65,7 +65,7 @@ func routerWithExperiment(reply generate, experiment generateExperiment, faq faq
 		}
 		c.JSON(200, model(id))
 	})
-	r.POST("/v1/chat/completions", func(c *gin.Context) { chat(c, reply, experiment, faq) })
+	r.POST("/v1/chat/completions", func(c *gin.Context) { chat(c, reply, experiment) })
 	r.StaticFS("/swagger", http.FS(swagger.FS))
 	r.GET("/docs", func(c *gin.Context) {
 		c.Data(200, "text/html; charset=utf-8", []byte(`<!DOCTYPE html><title>PyBot API</title>
@@ -77,7 +77,7 @@ func routerWithExperiment(reply generate, experiment generateExperiment, faq faq
 	return r
 }
 
-func chat(c *gin.Context, reply generate, experiment generateExperiment, faq faqAnswers) {
+func chat(c *gin.Context, reply generate, experiment generateExperiment) {
 	data, err := io.ReadAll(http.MaxBytesReader(c.Writer, c.Request.Body, 2<<20))
 	if err != nil {
 		fail(c, 400, "invalid_request", nil, "Cannot read request body (limit 2 MiB).")
@@ -102,23 +102,21 @@ func chat(c *gin.Context, reply generate, experiment generateExperiment, faq faq
 			fail(c, 503, "unavailable", nil, "PyBot experiment is unavailable.")
 			return
 		}
-		chatExperiment(c, req, input, prompt, experiment, faq)
+		chatExperiment(c, req, input, prompt, experiment)
 		return
 	}
 	if req.Model != "pybot" {
 		fail(c, 400, "invalid_value", "pybot_experiment", "Thinking models require pybot_experiment.")
 		return
 	}
-	answer := faq[faqKey(input.Prompt)]
+	input.FAQ = true
+	replyResult, err := reply(c.Request.Context(), input)
 	var call gin.H
 	var text, reason string
 	var count int
-	switch {
-	case answer == "" && len(req.Tools) > 0 && req.ToolChoice != "none":
+	if err == nil && replyResult.Module != faqModule && len(req.Tools) > 0 && req.ToolChoice != "none" {
 		call = gin.H{"id": "call_" + uuid.NewString(), "type": "function", "function": gin.H{"name": escalationTool, "arguments": "{}"}}
 		reason = "tool_calls"
-	case answer == "":
-		answer, err = reply(c.Request.Context(), input)
 	}
 	if err != nil {
 		switch {
@@ -135,7 +133,7 @@ func chat(c *gin.Context, reply generate, experiment generateExperiment, faq faq
 		return
 	}
 	if call == nil {
-		text, reason, count, err = req.truncate(answer)
+		text, reason, count, err = req.truncate(replyResult.Reply)
 	} else {
 		count, err = codec.Count(escalationTool + "{}")
 	}

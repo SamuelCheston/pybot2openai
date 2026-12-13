@@ -435,7 +435,7 @@
       "机器人回答不像大模型",
       "Vicar 用的是 PyBot 吗"
     ],
-    "answer": "有可能这段来自 PyBot：门户会先用规则引擎 PyBot 处理问候寒暄和已收录的常见问题，命中就直接返回固定答案，不调大模型，所以看着短而机械。想要详细回答就把问题写具体，或者在 https://samuelcheston.com 用「深度思考」。"
+    "answer": "这段可能来自 PyBot。它用规则处理闲聊，也会从 FAQ 中找相关资料、提取链接或汇总独立子问。规则覆盖有限，回复可能较短。你可以补充项目名或具体想了解的内容。"
   },
   {
     "questions": [
@@ -765,7 +765,7 @@
       "What is PyBot",
       "pybot2openai 是什么"
     ],
-    "answer": "PyBot 是一个基于规则生成本地回复的对话引擎；pybot2openai（https://github.com/SamuelCheston/pybot2openai ）把它包成 OpenAI Chat Completions 兼容服务，供门户先做闲聊和 FAQ 命中，不命中再交给模型。默认只监听本机 127.0.0.1:2801，模型名固定为 pybot 。"
+    "answer": "PyBot 是一个在本地运行的规则对话引擎。它可以用 FAQ 资料组织回答。pybot2openai（https://github.com/SamuelCheston/pybot2openai ）提供 OpenAI Chat Completions 兼容接口，默认只监听 127.0.0.1:2801，支持单轮、普通思考和深度思考三个档位。"
   },
   {
     "questions": [
@@ -792,7 +792,7 @@
       "为什么大小写不影响匹配",
       "FAQ matching rules"
     ],
-    "answer": "FAQ 是整句精确匹配：忽略大小写、把多余空白折叠成一个空格、去掉句首句尾的空白和句末常见标点（? ? . 。 ！ !）。句子中间的标点仍然算差异，多个问法要分别登记；差一个字、换种说法就是不命中。"
+    "answer": "PyBot 用问题中的关键词、中英文常见改述和已有问法查找相关 FAQ。它会保留项目名等用于区分条目的词。相关资料足够明确时，PyBot 可提取对应链接或合并独立子问的答案。资料不足或几个条目难以区分时，FAQ 模块让其他规则继续处理。"
   },
   {
     "questions": [

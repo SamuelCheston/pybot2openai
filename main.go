@@ -52,7 +52,7 @@ func main() {
 	}
 }
 
-func run(host string, port int, faq faqAnswers, allowedHosts []string) error {
+func run(host string, port int, faq []faqEntry, allowedHosts []string) error {
 	ctx, cancel := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer cancel()
 	listener, err := net.Listen("tcp", net.JoinHostPort(host, strconv.Itoa(port)))
@@ -69,12 +69,13 @@ func run(host string, port int, faq faqAnswers, allowedHosts []string) error {
 		}
 	}
 	w := newWorker(python)
+	w.faq = faq
 	defer w.close()
 	if err := w.startProcess(ctx); err != nil {
 		return err
 	}
 	srv := &http.Server{
-		Handler:           routerWithExperiment(w.reply, w.experiment, faq, allowedHosts...),
+		Handler:           routerWithExperiment(w.reply, w.experiment, allowedHosts...),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		IdleTimeout:       90 * time.Second,

@@ -15,10 +15,14 @@ import (
 //go:embed worker.py
 var workerScript string
 
+//go:embed faq.py
+var faqScript string
+
 type turn struct {
 	History    [][2]string `json:"history"`
 	Prompt     string      `json:"prompt"`
 	Seed       *int64      `json:"seed,omitempty"`
+	FAQ        bool        `json:"faq,omitempty"`
 	Experiment bool        `json:"experiment,omitempty"`
 }
 
@@ -28,6 +32,7 @@ var errBusy = errors.New("PyBot is busy. Try again later.")
 // a late response would be delivered to the next caller.
 type worker struct {
 	python string
+	faq    []faqEntry
 	slots  chan struct{}
 	lock   chan struct{}
 	cmd    *exec.Cmd
@@ -63,7 +68,7 @@ func (w *worker) start(ctx context.Context) error {
 }
 
 func (w *worker) startProcess(ctx context.Context) error {
-	cmd := exec.Command(w.python, "-I", "-u", "-X", "utf8", "-c", workerScript)
+	cmd := exec.Command(w.python, "-I", "-u", "-X", "utf8", "-c", faqScript+"\n"+workerScript)
 	cmd.Stderr = os.Stderr
 	in, err := cmd.StdinPipe()
 	if err != nil {
@@ -79,6 +84,9 @@ func (w *worker) startProcess(ctx context.Context) error {
 	}
 	w.cmd, w.stdin, w.send, w.recv = cmd, in, json.NewEncoder(in), json.NewDecoder(out)
 	return w.exchange(ctx, func() error {
+		if err := w.send.Encode(w.faq); err != nil {
+			return fmt.Errorf("send PyBot FAQ: %w", err)
+		}
 		var status struct{ Ready bool }
 		if err := w.recv.Decode(&status); err != nil {
 			return fmt.Errorf("PyBot initialization: %w", err)
@@ -135,22 +143,21 @@ func (w *worker) runTurn(ctx context.Context, input turn) (turnResult, error) {
 	return result, err
 }
 
-func (w *worker) reply(ctx context.Context, input turn) (string, error) {
+func (w *worker) reply(ctx context.Context, input turn) (turnResult, error) {
 	release, err := w.acquire(ctx)
 	if err != nil {
-		return "", err
+		return turnResult{}, err
 	}
 	defer release()
 	if err := ctx.Err(); err != nil {
-		return "", err
+		return turnResult{}, err
 	}
 	if w.cmd == nil {
 		if err := w.start(ctx); err != nil {
-			return "", err
+			return turnResult{}, err
 		}
 	}
 	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
 	defer cancel()
-	result, err := w.runTurn(ctx, input)
-	return result.Reply, err
+	return w.runTurn(ctx, input)
 }

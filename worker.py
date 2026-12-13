@@ -44,15 +44,21 @@ def answer(request):
     prompt = request["prompt"]
     random.seed(request.get("seed"))
     memory = restore(history)
+    memory[FAQ_ENABLED] = request.get("faq", False)
     result = runtime.turn(prompt, memory)
+    memory.pop(FAQ_ENABLED, None)
     reply = result["reply"]
     # Only a verbatim full reply can match. Edited or shortened replies miss.
     snapshots[history + ((prompt, reply),)] = memory
-    return result if request.get("experiment") else {"reply": reply}
+    if not request.get("experiment"):
+        result.pop("candidates", None)
+    return result
 
 
 if not runtime._HANDLERS:
     raise RuntimeError("PyBot handlers failed to load")
+entries = json.loads(sys.stdin.readline()) or []
+install_faq(runtime, [(entry["questions"], entry["answer"]) for entry in entries])
 print('{"ready":true}', file=output, flush=True)
 for line in sys.stdin:
     print(json.dumps(answer(json.loads(line))), file=output, flush=True)
