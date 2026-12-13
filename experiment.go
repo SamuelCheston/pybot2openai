@@ -15,7 +15,7 @@ import (
 
 type turnCandidate struct {
 	Module   string
-	Priority int
+	Priority float64
 	Reply    string
 }
 

@@ -68,6 +68,10 @@ func TestRealExperimentSeparatesFAQAndKeepsRounds(t *testing.T) {
 			}
 		})
 	}
+	response := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"2+2等于几？7+5等于几？"}],"seed":0,"pybot_experiment":{"debug":true}}`)
+	require.Equal(t, 200, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"priority":-999.5`)
+	require.NotContains(t, response.Body.String(), `"pybot_status"`)
 }
 
 func TestExperimentStreamKeepsLongUnicode(t *testing.T) {
