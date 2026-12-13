@@ -33,6 +33,8 @@ func TestInvalid(t *testing.T) {
 		`"tools":[{"type":"function"}]`, `"n":2`, `"max_tokens":0`, `"stop":""`, `"unknown":1`,
 		`"max_tokens":2,"max_completion_tokens":1`, `"stream_options":{"include_usage":true}`,
 		`"response_format":{"type":"json_object"}`, `"temperature":3`, `"messages":[]`,
+		`"pybot_translation":{"target":"zh"}`, `"pybot_translation":{"target":"fr"}`, `"pybot_translation":{}`,
+		`"pybot_translation":{"target":"zh","source_question":""}`, `"pybot_translation":{"target":"zh","extra":1}`,
 		`"messages":[{"role":"user","content":" "}] `, `"messages":[{"role":"assistant","content":"hi"}]`,
 		`"messages":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"x"}}]}]`,
 	} {

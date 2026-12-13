@@ -117,8 +117,10 @@ func (w *worker) hybrid(ctx context.Context, input turn, limit int, mode string,
 			Number: i + 1, Prompt: prompt, Reply: answer.Reply, Module: answer.Module,
 			Candidates: candidateReplies(answer), Selected: selectedCandidate(answer),
 		})
-		if mode == hybridFAQ && answer.Module == faqModule && strings.TrimSpace(answer.Reply) != "" {
-			faqAnswers[strings.TrimSpace(answer.Reply)] = true
+		if mode == hybridFAQ {
+			if adopted, ok := adoptFAQ(answer, input.SourcePrompt); ok {
+				faqAnswers[adopted] = true
+			}
 		}
 	}
 	if mode == hybridFAQ {
@@ -149,6 +151,31 @@ func (w *worker) hybrid(ctx context.Context, input turn, limit int, mode string,
 		}
 	}
 	return hybridResult{Answer: final}, nil
+}
+
+// adoptFAQ 按原问核对译问采用的 FAQ 答案。原问与译问指向不同条目或链接时拒绝
+// 该候选；仅译问命中而原问无法核实覆盖范围时同样不采用；原问完整命中而译问
+// 无结果时保留原问的人工答案。
+func adoptFAQ(answer turnResult, source string) (string, bool) {
+	translated := ""
+	if answer.Module == faqModule {
+		translated = strings.TrimSpace(answer.Reply)
+	}
+	original := strings.TrimSpace(answer.SourceFAQ)
+	if source == "" {
+		return translated, translated != ""
+	}
+	switch {
+	case original != "" && translated != "":
+		if original == translated {
+			return translated, true
+		}
+		return "", false
+	case original != "":
+		return original, true
+	default:
+		return "", false
+	}
 }
 
 func candidateReplies(answer turnResult) []string {
@@ -187,6 +214,9 @@ func chatHybrid(c *gin.Context, req chatRequest, input turn, promptTokens int, g
 	ctx := c.Request.Context()
 	mode := req.PyBotMode
 	input.FAQ = mode == hybridFAQ
+	if req.Translation != nil {
+		input.SourcePrompt = req.Translation.SourceQuestion
+	}
 	limit := experimentRounds(req.Model)
 	result := gin.H{"id": "chatcmpl-" + uuid.NewString(), "created": time.Now().Unix(), "model": req.Model}
 	usage := func(text string) gin.H {

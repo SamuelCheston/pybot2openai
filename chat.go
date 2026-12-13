@@ -42,11 +42,17 @@ type experimentOptions struct {
 	Debug bool `json:"debug"`
 }
 
+type translationOptions struct {
+	Target         string `json:"target"`
+	SourceQuestion string `json:"source_question"`
+}
+
 type chatRequest struct {
-	Experiment *experimentOptions `json:"pybot_experiment"`
-	PyBotMode  string             `json:"pybot_mode"`
-	Model      string
-	Messages   []struct {
+	Experiment  *experimentOptions  `json:"pybot_experiment"`
+	PyBotMode   string              `json:"pybot_mode"`
+	Translation *translationOptions `json:"pybot_translation"`
+	Model       string
+	Messages    []struct {
 		Role    string
 		Content any
 	}
@@ -88,6 +94,9 @@ func parse(data []byte) (chatRequest, error) {
 	}
 	if r.PyBotMode != "" && r.PyBotMode != hybridChat && r.PyBotMode != hybridFAQ {
 		return r, errors.New("pybot_mode must be chat or faq")
+	}
+	if r.Translation != nil && r.PyBotMode != hybridFAQ {
+		return r, errors.New("pybot_translation requires pybot_mode faq")
 	}
 	return r, nil
 }

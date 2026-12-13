@@ -90,6 +90,10 @@
             "faq": {"type": "boolean", "description": "Enable the FAQ response module for each PyBot round."}, "debug": {"type": "boolean"}
           }},
           "pybot_mode": {"enum": ["chat", "faq", null], "description": "Hybrid routing. chat answers with PyBot rules and no FAQ or tools; faq answers only with an adopted FAQ reply that covers the whole request and otherwise returns escalate_model. Mutually exclusive with pybot_experiment and shared by pybot, pybot-thinking and pybot-deep-thinking."},
+          "pybot_translation": {"type": "object", "additionalProperties": false, "required": ["target"], "description": "Portal's translated working question. Only valid with pybot_mode faq. The source question is checked against the same FAQ data and never enters the conversation, memory or candidates.", "properties": {
+            "target": {"enum": ["zh", "en"], "description": "Final answer language. The caller decides whether the returned body still needs translating."},
+            "source_question": {"type": "string", "minLength": 1, "maxLength": 8192, "description": "Untranslated task behind a translated working question. Used only to verify the adopted FAQ entry."}
+          }},
           "messages": {
             "type": "array", "minItems": 1, "maxItems": 129,
             "items": {

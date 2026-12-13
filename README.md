@@ -59,6 +59,7 @@ Go 用标准输入输出与常驻 Python 进程交换逐行 JSON。Python 不监
 - PyBot 先生成完整回复。开启 `stream` 后，服务按最多 16 个 Unicode 码点分块发送 SSE，不会缩短生成时间。启用 `stream_options.include_usage` 时，最后一个 JSON 块含空的 `choices` 和用量，随后发送 `[DONE]`。
 - 接受并忽略 `system`、`developer`、`temperature`、`top_p`、`frequency_penalty`、`presence_penalty`、`name`、`user` 和 `metadata`。去掉指令后，对话须以 user 开始和结束。相邻同角色消息用换行拼接。请求体上限 2 MiB，每次最多 129 条消息，每条最多 8192 字符，合计最多 65536 字符。
 - 支持一个无参数函数 `escalate_model`，用于把 FAQ 未命中的请求交还调用方。其他工具、多模态、结构化输出和持久化参数返回 400。未知模型返回 404。未提供 Responses API。
+- 可选对象 `pybot_translation` 只能与 `pybot_mode: "faq"` 一起使用。`target` 指定最终回答语言（`zh` 或 `en`），由调用方据此决定返回正文是否还需翻译；`source_question` 是工作问句经翻译时对应的未翻译任务，只用于核对 FAQ 条目，不写入对话、记忆或候选。旧客户端省略整个对象时保持原行为。
 
 ## FAQ 与模型升级
 
@@ -83,6 +84,7 @@ FAQ 在启动时加载进 Python。PyBot 的 `portal_faq` 模块用中英文常�
 
 - `chat` 关闭 FAQ 模块并忽略工具，只返回 PyBot 的规则回复。多轮时按分句分别回答并按提问顺序合并。
 - `faq` 启用 FAQ 模块。只有 `portal_faq` 采用的答案覆盖整个请求时才返回正文；未加载、无命中、覆盖不足和多轮答案冲突都返回唯一的无参 `escalate_model`，正文为空。尝试只使用保留原意的同义问法，不拆分条件。
+- 带 `pybot_translation.source_question` 时，原问与译问在同一次调用内查同一份 FAQ 数据。原问与译问指向不同条目或链接时拒绝该候选；仅译问命中而原问无法核实覆盖范围时不采用；原问完整命中而译问无结果时保留原问的人工原答。正文实际语言由调用方判断是否回译。
 - 轮数按模型取 `pybot` 一次、`pybot-thinking` 最多三轮、`pybot-deep-thinking` 最多八轮，不为跑满次数重复相同输入。每轮沿用 60 秒单次超时。
 
 流式响应由 `pybot_round` 发送每轮结果与候选，由 `content` 发送最终正文，交接时发送 `tool_calls`。非流式响应在 message 内提供 `pybot_rounds`。交接工具与最终答案互斥。

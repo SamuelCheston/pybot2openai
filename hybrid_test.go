@@ -76,6 +76,47 @@ func TestHybridModeContract(t *testing.T) {
 	require.NotContains(t, legacy.Body.String(), "pybot_rounds")
 }
 
+func TestHybridFAQVerifiesTheSourceQuestion(t *testing.T) {
+	var seen turn
+	answer := func(_ context.Context, input turn, limit int, mode string, emit func(string, any)) (hybridResult, error) {
+		seen = input
+		emit("round", hybridRound{Number: 1, Prompt: input.Prompt, Reply: "Hi", Module: faqModule})
+		return hybridResult{Answer: "Hi"}, nil
+	}
+	handler := routerWithHybrid(nil, nil, answer)
+	const tool = `"tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}],"tool_choice":"auto"`
+
+	response := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪"},`+tool+`}`)
+	require.Equal(t, 200, response.Code, response.Body.String())
+	require.Equal(t, "官网在哪", seen.SourcePrompt)
+	require.True(t, seen.FAQ)
+	require.Equal(t, "Where is the website", seen.Prompt)
+
+	require.Equal(t, 400, post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"chat","pybot_translation":{"target":"zh"},`+tool+`}`).Code)
+}
+
+func TestAdoptFAQVerifiesTheSourceQuestion(t *testing.T) {
+	for _, tc := range []struct {
+		name         string
+		answer       turnResult
+		source, want string
+		adopt        bool
+	}{
+		{"no source question", turnResult{Module: faqModule, Reply: "A"}, "", "A", true},
+		{"no source question, no hit", turnResult{Module: "greeting", Reply: "hi"}, "", "", false},
+		{"both hit the same entry", turnResult{Module: faqModule, Reply: "A", SourceFAQ: "A"}, "官网在哪", "A", true},
+		{"different entries", turnResult{Module: faqModule, Reply: "A", SourceFAQ: "B"}, "官网在哪", "", false},
+		{"source question only", turnResult{Module: "greeting", Reply: "hi", SourceFAQ: "B"}, "官网在哪", "B", true},
+		{"translated question only", turnResult{Module: faqModule, Reply: "A"}, "官网在哪", "", false},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			adopted, ok := adoptFAQ(tc.answer, tc.source)
+			require.Equal(t, tc.adopt, ok)
+			require.Equal(t, tc.want, adopted)
+		})
+	}
+}
+
 func TestHybridPromptsKeepTheWholeRequest(t *testing.T) {
 	prompts, clauses := hybridPrompts("你好！我叫小林。讲个笑话吧", 8, hybridChat)
 	require.Equal(t, []string{"你好！我叫小林。讲个笑话吧", "你好！", "我叫小林。", "讲个笑话吧"}, prompts)
@@ -152,4 +193,26 @@ func TestHybridFAQWithRealPyBot(t *testing.T) {
 	chat := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"你好"}],"pybot_mode":"chat"}`)
 	require.Equal(t, 200, chat.Code, chat.Body.String())
 	require.NotContains(t, chat.Body.String(), "samuelcheston.com")
+
+	verified := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪"},`+tool+`}`)
+	require.Equal(t, 200, verified.Code, verified.Body.String())
+	require.Contains(t, verified.Body.String(), "samuelcheston.com")
+
+	conflict := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"Vicar 支持哪些平台"},`+tool+`}`)
+	require.Equal(t, 200, conflict.Code, conflict.Body.String())
+	var rejected struct {
+		Choices []struct {
+			Message map[string]any
+			Finish  string `json:"finish_reason"`
+		}
+	}
+	require.NoError(t, json.Unmarshal(conflict.Body.Bytes(), &rejected))
+	// 逐轮内容保持原样，冲突只拒绝最终正文。
+	require.Equal(t, "tool_calls", rejected.Choices[0].Finish)
+	require.Nil(t, rejected.Choices[0].Message["content"])
+	require.Contains(t, conflict.Body.String(), `"name":"escalate_model"`)
+
+	sourceOnly := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Hello there"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪"},`+tool+`}`)
+	require.Equal(t, 200, sourceOnly.Code, sourceOnly.Body.String())
+	require.Contains(t, sourceOnly.Body.String(), "samuelcheston.com")
 }

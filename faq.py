@@ -120,7 +120,7 @@ class PortalFAQ:
 
 def install_faq(runtime, entries):
     if not entries:
-        return
+        return None
     faq = PortalFAQ(entries)
     runtime._HANDLERS.insert(0, (FAQ_MODULE, FAQ_PRIORITY, faq.respond))
     native_choose = runtime._ARBITER
@@ -135,3 +135,4 @@ def install_faq(runtime, entries):
         return 0
 
     runtime._ARBITER = choose
+    return faq

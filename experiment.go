@@ -23,6 +23,8 @@ type turnResult struct {
 	Reply      string
 	Module     string
 	Candidates []turnCandidate
+	// SourceFAQ 是原问在同一份 FAQ 数据上的结果。
+	SourceFAQ string `json:"source_faq"`
 }
 
 type experimentRound struct {

@@ -19,11 +19,13 @@ var workerScript string
 var faqScript string
 
 type turn struct {
-	History    [][2]string `json:"history"`
-	Prompt     string      `json:"prompt"`
-	Seed       *int64      `json:"seed,omitempty"`
-	FAQ        bool        `json:"faq,omitempty"`
-	Experiment bool        `json:"experiment,omitempty"`
+	History [][2]string `json:"history"`
+	Prompt  string      `json:"prompt"`
+	// SourcePrompt 只用于 FAQ 核对，不进入对话、记忆或候选。
+	SourcePrompt string `json:"source_prompt,omitempty"`
+	Seed         *int64 `json:"seed,omitempty"`
+	FAQ          bool   `json:"faq,omitempty"`
+	Experiment   bool   `json:"experiment,omitempty"`
 }
 
 var errBusy = errors.New("PyBot is busy. Try again later.")
