@@ -1,0 +1,324 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PyBot 多轮对照实验</title>
+<style>
+body{color:#182c39;background:#f3f6f7;font:16px/1.65 system-ui;margin:0}
+main{max-width:940px;margin:auto;padding:4vw}h1{font-size:clamp(26px,4vw,39px);margin:8px 0}
+small,b,summary::marker{color:#116657}small{font-weight:650}
+details{border:1px solid #d8e2e5;border-radius:10px;margin:12px 0;background:white;overflow-wrap:anywhere}
+summary{padding:15px;cursor:pointer}summary:hover{background:#edf6f5}
+section{padding:0 18px 18px}h4{margin:22px 0 0;border-top:1px solid #ccdadd;padding-top:14px}
+p{margin:6px 0 12px}.alt,.win{padding:10px 14px;margin:6px 0;background:#f4f6fa}
+.win{background:#e4f5ee;border-left:3px solid #18836c}.alt small{color:#516674}
+</style><main><small>PYBOT · 7d63c7f · 本地合成样例</small><h1>换种子，还是拆问题？</h1>
+<p><b>16 / 16</b> 个问题换种子后候选列表、获选模块和答案完全相同。另有 <b>9</b> 个问题做了分句对照。</p>
+<p>展开查看每轮回答。单轮取 seed 0，三轮总耗时包含单轮。分句独立计时。
+绿色表示 PyBot 原生裁决器选中。优先级不代表置信度。运行时未提供逐项裁决理由，报告只说明实验采用依据。
+中文和英文均按原文测试，未接入 FAQ、门户或主模型。</p>
+<h2>高推理下的直接闲聊</h2>
+<details><summary><strong>01　Hello</strong><br><small>单轮 1074 ms · 三轮 1257 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　Hi there — what do you need?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 1074 ms · seed 0</h4>
+<p>Hello</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Hi there — what do you need?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hi there — what can I help with?</div>
+<h4>整句 · 89 ms · seed 1</h4>
+<p>Hello</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Hi there — what do you need?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hi there — what can I help with?</div>
+<h4>整句 · 94 ms · seed 2</h4>
+<p>Hello</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Hi there — what do you need?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hi there — what can I help with?</div>
+</section></details>
+<details><summary><strong>02　你好</strong><br><small>单轮 241 ms · 三轮 333 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　Go ahead, I&#x27;m listening.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 241 ms · seed 0</h4>
+<p>你好</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+<h4>整句 · 45 ms · seed 1</h4>
+<p>你好</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+<h4>整句 · 47 ms · seed 2</h4>
+<p>你好</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+</section></details>
+<details><summary><strong>03　How are you?</strong><br><small>单轮 422 ms · 三轮 731 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　All good here. What&#x27;s keeping you busy?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 422 ms · seed 0</h4>
+<p>How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+<h4>整句 · 156 ms · seed 1</h4>
+<p>How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+<h4>整句 · 153 ms · seed 2</h4>
+<p>How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+</section></details>
+<details><summary><strong>04　谢谢</strong><br><small>单轮 57 ms · 三轮 155 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　Take your time. What would you like to talk about?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 57 ms · seed 0</h4>
+<p>谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>整句 · 49 ms · seed 1</h4>
+<p>谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>整句 · 49 ms · seed 2</h4>
+<p>谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+</section></details>
+<details><summary><strong>05　Hello! How are you?</strong><br><small>单轮 304 ms · 三轮 802 ms · 拆句 272 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　All good here. What&#x27;s keeping you busy?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 304 ms · seed 0</h4>
+<p>Hello! How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+<h4>整句 · 251 ms · seed 1</h4>
+<p>Hello! How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+<h4>整句 · 247 ms · seed 2</h4>
+<p>Hello! How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+<h4>分句 1 · 114 ms · seed 0</h4>
+<p>Hello!</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Hi there — what do you need?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hey! I&#x27;m here. What would you like to talk about?</div>
+<h4>分句 2 · 158 ms · seed 0</h4>
+<p>How are you?</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>All good here. What&#x27;s keeping you busy?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m well, thanks. What are you up to today?</div>
+</section></details>
+<details><summary><strong>06　你好！谢谢</strong><br><small>单轮 77 ms · 三轮 185 ms · 拆句 109 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　Take your time. What would you like to talk about?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 77 ms · seed 0</h4>
+<p>你好！谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>整句 · 54 ms · seed 1</h4>
+<p>你好！谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>整句 · 54 ms · seed 2</h4>
+<p>你好！谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>分句 1 · 61 ms · seed 0</h4>
+<p>你好！</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>分句 2 · 48 ms · seed 0</h4>
+<p>谢谢</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+</section></details>
+<details><summary><strong>07　Good morning! Thank you</strong><br><small>单轮 113 ms · 三轮 292 ms · 拆句 181 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　Not much: I&#x27;m here whenever you want me, which is the whole of what I do. What did you get up to?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 113 ms · seed 0</h4>
+<p>Good morning! Thank you</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Not much: I&#x27;m here whenever you want me, which is the whole of what I do. What did you get up to?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hi! What&#x27;s up?</div>
+<h4>整句 · 89 ms · seed 1</h4>
+<p>Good morning! Thank you</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Not much: I&#x27;m here whenever you want me, which is the whole of what I do. What did you get up to?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hi! What&#x27;s up?</div>
+<h4>整句 · 90 ms · seed 2</h4>
+<p>Good morning! Thank you</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Not much: I&#x27;m here whenever you want me, which is the whole of what I do. What did you get up to?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hi! What&#x27;s up?</div>
+<h4>分句 1 · 137 ms · seed 0</h4>
+<p>Good morning!</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Morning — what&#x27;s on your mind?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hello! Good to see you. What are you thinking about?</div>
+<h4>分句 2 · 44 ms · seed 0</h4>
+<p>Thank you</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Happy to help.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>You&#x27;re welcome — glad that helped.</div>
+</section></details>
+<details><summary><strong>08　晚安！再见</strong><br><small>单轮 65 ms · 三轮 170 ms · 拆句 119 ms</small></summary><section>
+<b>保留单轮作答供对照，未评定闲聊偏好</b><p>单轮最终答案　Go ahead, I&#x27;m listening.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 65 ms · seed 0</h4>
+<p>晚安！再见</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+<h4>整句 · 52 ms · seed 1</h4>
+<p>晚安！再见</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+<h4>整句 · 53 ms · seed 2</h4>
+<p>晚安！再见</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+<h4>分句 1 · 61 ms · seed 0</h4>
+<p>晚安！</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+<h4>分句 2 · 58 ms · seed 0</h4>
+<p>再见</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+</section></details>
+<h2>其他问题的离线探测</h2>
+<details><summary><strong>09　Tell me a joke</strong><br><small>单轮 232 ms · 三轮 540 ms</small></summary><section>
+<b>仅供观察，未设自动采用规则</b><p>单轮最终答案　What do you call a sleeping bull? A bulldozer.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 232 ms · seed 0</h4>
+<p>Tell me a joke</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>What do you call a sleeping bull? A bulldozer.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>整句 · 154 ms · seed 1</h4>
+<p>Tell me a joke</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>What do you call a sleeping bull? A bulldozer.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>整句 · 154 ms · seed 2</h4>
+<p>Tell me a joke</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>What do you call a sleeping bull? A bulldozer.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+</section></details>
+<details><summary><strong>10　What is 2+2?</strong><br><small>单轮 150 ms · 三轮 305 ms</small></summary><section>
+<b>仅供观察，未设自动采用规则</b><p>单轮最终答案　That&#x27;s 4.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 150 ms · seed 0</h4>
+<p>What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 4.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>整句 · 78 ms · seed 1</h4>
+<p>What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 4.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>整句 · 77 ms · seed 2</h4>
+<p>What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 4.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+</section></details>
+<details><summary><strong>11　What is 2+2? What is 7+5?</strong><br><small>单轮 1726 ms · 三轮 4401 ms · 拆句 4439 ms</small></summary><section>
+<b>分句答案逐项符合预设结果，实验合并为 4、12</b><p>单轮最终答案　A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 1726 ms · seed 0</h4>
+<p>What is 2+2? What is 7+5?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>整句 · 1330 ms · seed 1</h4>
+<p>What is 2+2? What is 7+5?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>整句 · 1345 ms · seed 2</h4>
+<p>What is 2+2? What is 7+5?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>分句 1 · 83 ms · seed 0</h4>
+<p>What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 4.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>分句 2 · 4356 ms · seed 0</h4>
+<p>What is 7+5?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 12.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>That&#x27;s beyond what I know well, sorry. Searching for it will turn up better sources than I can offer; tell me what you find and I&#x27;ll help you weigh it up.</div>
+</section></details>
+<details><summary><strong>12　What is 9-3? What is 6*7?</strong><br><small>单轮 3866 ms · 三轮 10519 ms · 拆句 8540 ms</small></summary><section>
+<b>分句答案逐项符合预设结果，实验合并为 6、42</b><p>单轮最终答案　I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 3866 ms · seed 0</h4>
+<p>What is 9-3? What is 6*7?</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>整句 · 3315 ms · seed 1</h4>
+<p>What is 9-3? What is 6*7?</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>整句 · 3338 ms · seed 2</h4>
+<p>What is 9-3? What is 6*7?</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>分句 1 · 4334 ms · seed 0</h4>
+<p>What is 9-3?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 6.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>分句 2 · 4206 ms · seed 0</h4>
+<p>What is 6*7?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 42.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>That&#x27;s beyond what I know well, sorry. Searching for it will turn up better sources than I can offer; tell me what you find and I&#x27;ll help you weigh it up.</div>
+</section></details>
+<details><summary><strong>13　2+2等于几？7+5等于几？</strong><br><small>单轮 228 ms · 三轮 570 ms · 拆句 281 ms</small></summary><section>
+<b>未通过两项精确核验，建议交接</b><p>单轮最终答案　What would be most useful to sort out?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 228 ms · seed 0</h4>
+<p>2+2等于几？7+5等于几？</p>
+<div class="win"><small>选中 · first_line_open · 优先级 -999.5</small><br>What would be most useful to sort out?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Thanks for telling me — I&#x27;m here if you want to dig into any of that.</div>
+<h4>整句 · 172 ms · seed 1</h4>
+<p>2+2等于几？7+5等于几？</p>
+<div class="win"><small>选中 · first_line_open · 优先级 -999.5</small><br>What would be most useful to sort out?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Thanks for telling me — I&#x27;m here if you want to dig into any of that.</div>
+<h4>整句 · 170 ms · seed 2</h4>
+<p>2+2等于几？7+5等于几？</p>
+<div class="win"><small>选中 · first_line_open · 优先级 -999.5</small><br>What would be most useful to sort out?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Thanks for telling me — I&#x27;m here if you want to dig into any of that.</div>
+<h4>分句 1 · 137 ms · seed 0</h4>
+<p>2+2等于几？</p>
+<div class="win"><small>选中 · first_line_open · 优先级 -999.5</small><br>What do you need? I&#x27;ll take it from there.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Thanks for telling me — I&#x27;m here if you want to dig into any of that.</div>
+<h4>分句 2 · 144 ms · seed 0</h4>
+<p>7+5等于几？</p>
+<div class="win"><small>选中 · first_line_open · 优先级 -999.5</small><br>Go on - what&#x27;s been happening?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Thanks for telling me — I&#x27;m here if you want to dig into any of that.</div>
+</section></details>
+<details><summary><strong>14　Hello! What is 2+2?</strong><br><small>单轮 2224 ms · 三轮 6540 ms · 拆句 189 ms</small></summary><section>
+<b>仅供观察，未设自动采用规则</b><p>单轮最终答案　A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 2224 ms · seed 0</h4>
+<p>Hello! What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>整句 · 2203 ms · seed 1</h4>
+<p>Hello! What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>整句 · 2113 ms · seed 2</h4>
+<p>Hello! What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>A degree passes at 40% in most UK universities (50% in Scotland, and 50% for a taught masters), and the class comes from your average, weighted by credits: 70% and up is a first, 60 to 69 a 2:1, 50 to 59 a 2:2 and 40 to 49 a third. Modules usually need 40% to count, a resit is often capped at the pass mark, and some courses need a pass in every year to carry credits forward, so check your course handbook.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I&#x27;m not sure about that one, sorry — I&#x27;d rather not guess. A quick search online will get you a solid answer, and I can help you make sense of what you find.</div>
+<h4>分句 1 · 110 ms · seed 0</h4>
+<p>Hello!</p>
+<div class="win"><small>选中 · chat · 优先级 300</small><br>Hi there — what do you need?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>Hey! I&#x27;m here. What would you like to talk about?</div>
+<h4>分句 2 · 79 ms · seed 0</h4>
+<p>What is 2+2?</p>
+<div class="win"><small>选中 · answers · 优先级 0</small><br>That&#x27;s 4.</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+</section></details>
+<details><summary><strong>15　你好！今天服务器还能进吗？</strong><br><small>单轮 78 ms · 三轮 200 ms · 拆句 130 ms</small></summary><section>
+<b>仅供观察，未设自动采用规则</b><p>单轮最终答案　I&#x27;m here — what&#x27;s on your mind?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 78 ms · seed 0</h4>
+<p>你好！今天服务器还能进吗？</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>I&#x27;m here — what&#x27;s on your mind?</div>
+<h4>整句 · 63 ms · seed 1</h4>
+<p>你好！今天服务器还能进吗？</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>I&#x27;m here — what&#x27;s on your mind?</div>
+<h4>整句 · 59 ms · seed 2</h4>
+<p>你好！今天服务器还能进吗？</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>I&#x27;m here — what&#x27;s on your mind?</div>
+<h4>分句 1 · 62 ms · seed 0</h4>
+<p>你好！</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Take your time. What would you like to talk about?</div>
+<h4>分句 2 · 68 ms · seed 0</h4>
+<p>今天服务器还能进吗？</p>
+<div class="win"><small>选中 · greeting · 优先级 -1000</small><br>Go ahead, I&#x27;m listening.</div>
+</section></details>
+<details><summary><strong>16　Why is the server offline?</strong><br><small>单轮 753 ms · 三轮 1117 ms</small></summary><section>
+<b>仅供观察，未设自动采用规则</b><p>单轮最终答案　I would be guessing at the reason. Whatever it is, it will have a before and after: what was different the first time it happened?</p>
+<p>三次完全一致，重复调用没有提供新候选。</p>
+<h4>整句 · 753 ms · seed 0</h4>
+<p>Why is the server offline?</p>
+<div class="win"><small>选中 · the_shape_of_the_answer · 优先级 -999.5</small><br>I would be guessing at the reason. Whatever it is, it will have a before and after: what was different the first time it happened?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>整句 · 182 ms · seed 1</h4>
+<p>Why is the server offline?</p>
+<div class="win"><small>选中 · the_shape_of_the_answer · 优先级 -999.5</small><br>I would be guessing at the reason. Whatever it is, it will have a before and after: what was different the first time it happened?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+<h4>整句 · 182 ms · seed 2</h4>
+<p>Why is the server offline?</p>
+<div class="win"><small>选中 · the_shape_of_the_answer · 优先级 -999.5</small><br>I would be guessing at the reason. Whatever it is, it will have a before and after: what was different the first time it happened?</div>
+<div class="alt"><small>候选 · greeting · 优先级 -1000</small><br>I don&#x27;t know enough to answer that honestly. A search should sort you out quickly — and I&#x27;m happy to help with the rest of it.</div>
+</section></details>
+</main></html>

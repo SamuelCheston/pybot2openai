@@ -37,9 +37,15 @@ var codec = func() tokenizer.Codec {
 	return c
 }()
 
+type experimentOptions struct {
+	FAQ   bool `json:"faq"`
+	Debug bool `json:"debug"`
+}
+
 type chatRequest struct {
-	Model    string
-	Messages []struct {
+	Experiment *experimentOptions `json:"pybot_experiment"`
+	Model      string
+	Messages   []struct {
 		Role    string
 		Content any
 	}
@@ -73,7 +79,7 @@ func parse(data []byte) (chatRequest, error) {
 	if r.MaxTokens > 0 && r.MaxCompletionTokens > 0 {
 		return r, errors.New("specify only one token limit")
 	}
-	if r.ToolChoice == "auto" && len(r.Tools) == 0 {
+	if r.Experiment == nil && r.ToolChoice == "auto" && len(r.Tools) == 0 {
 		return r, errors.New("auto tool choice requires the escalation tool")
 	}
 	return r, nil

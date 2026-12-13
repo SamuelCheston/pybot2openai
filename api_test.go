@@ -151,7 +151,7 @@ func TestWorkerSDK(t *testing.T) {
 	client := openai.NewClient(option.WithAPIKey("local"), option.WithBaseURL(server.URL+"/v1/"), option.WithMaxRetries(0))
 	models, err := client.Models.List(ctx)
 	require.NoError(t, err)
-	require.Len(t, models.Data, 1)
+	require.Len(t, models.Data, 3)
 	require.Equal(t, "pybot", models.Data[0].ID)
 	model, err := client.Models.Get(ctx, "pybot")
 	require.NoError(t, err)

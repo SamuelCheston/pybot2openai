@@ -44,14 +44,15 @@ def answer(request):
     prompt = request["prompt"]
     random.seed(request.get("seed"))
     memory = restore(history)
-    reply = runtime.reply(prompt, memory)
+    result = runtime.turn(prompt, memory)
+    reply = result["reply"]
     # Only a verbatim full reply can match. Edited or shortened replies miss.
     snapshots[history + ((prompt, reply),)] = memory
-    return reply
+    return result if request.get("experiment") else {"reply": reply}
 
 
 if not runtime._HANDLERS:
     raise RuntimeError("PyBot handlers failed to load")
 print('{"ready":true}', file=output, flush=True)
 for line in sys.stdin:
-    print(json.dumps({"reply": answer(json.loads(line))}), file=output, flush=True)
+    print(json.dumps(answer(json.loads(line))), file=output, flush=True)

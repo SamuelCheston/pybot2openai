@@ -27,10 +27,14 @@ func fail(c *gin.Context, status int, code string, param any, message string) {
 }
 
 func unknownModel(c *gin.Context) {
-	fail(c, 404, "model_not_found", "model", "Unknown model. Use 'pybot'.")
+	fail(c, 404, "model_not_found", "model", "Unknown model. Use pybot, pybot-thinking or pybot-deep-thinking.")
 }
 
 func router(reply generate, faq faqAnswers, allowedHosts ...string) *gin.Engine {
+	return routerWithExperiment(reply, nil, faq, allowedHosts...)
+}
+
+func routerWithExperiment(reply generate, experiment generateExperiment, faq faqAnswers, allowedHosts ...string) *gin.Engine {
 	gin.SetMode(gin.ReleaseMode)
 	r := gin.New()
 	r.Use(gin.CustomRecovery(func(c *gin.Context, _ any) { fail(c, 500, "server_error", nil, "Internal server error.") }))
@@ -47,16 +51,21 @@ func router(reply generate, faq faqAnswers, allowedHosts ...string) *gin.Engine 
 	r.HandleMethodNotAllowed = true
 	r.NoRoute(func(c *gin.Context) { fail(c, 404, "not_found", nil, "Unknown endpoint.") })
 	r.NoMethod(func(c *gin.Context) { fail(c, 405, "method_not_allowed", nil, "Method not allowed.") })
-	model := gin.H{"id": "pybot", "object": "model", "owned_by": "huggingface", "created": 1794827249}
-	r.GET("/v1/models", func(c *gin.Context) { c.JSON(200, gin.H{"object": "list", "data": []gin.H{model}}) })
+	model := func(id string) gin.H {
+		return gin.H{"id": id, "object": "model", "owned_by": "huggingface", "created": 1794827249}
+	}
+	r.GET("/v1/models", func(c *gin.Context) {
+		c.JSON(200, gin.H{"object": "list", "data": []gin.H{model("pybot"), model("pybot-thinking"), model("pybot-deep-thinking")}})
+	})
 	r.GET("/v1/models/:id", func(c *gin.Context) {
-		if c.Param("id") != "pybot" {
+		id := c.Param("id")
+		if experimentRounds(id) == 0 {
 			unknownModel(c)
 			return
 		}
-		c.JSON(200, model)
+		c.JSON(200, model(id))
 	})
-	r.POST("/v1/chat/completions", func(c *gin.Context) { chat(c, reply, faq) })
+	r.POST("/v1/chat/completions", func(c *gin.Context) { chat(c, reply, experiment, faq) })
 	r.StaticFS("/swagger", http.FS(swagger.FS))
 	r.GET("/docs", func(c *gin.Context) {
 		c.Data(200, "text/html; charset=utf-8", []byte(`<!DOCTYPE html><title>PyBot API</title>
@@ -68,7 +77,7 @@ func router(reply generate, faq faqAnswers, allowedHosts ...string) *gin.Engine 
 	return r
 }
 
-func chat(c *gin.Context, reply generate, faq faqAnswers) {
+func chat(c *gin.Context, reply generate, experiment generateExperiment, faq faqAnswers) {
 	data, err := io.ReadAll(http.MaxBytesReader(c.Writer, c.Request.Body, 2<<20))
 	if err != nil {
 		fail(c, 400, "invalid_request", nil, "Cannot read request body (limit 2 MiB).")
@@ -79,13 +88,25 @@ func chat(c *gin.Context, reply generate, faq faqAnswers) {
 		fail(c, 400, "invalid_value", nil, err.Error())
 		return
 	}
-	if req.Model != "pybot" {
+	if experimentRounds(req.Model) == 0 {
 		unknownModel(c)
 		return
 	}
 	input, prompt, err := req.conversation()
 	if err != nil {
 		fail(c, 400, "invalid_value", "messages", err.Error())
+		return
+	}
+	if req.Experiment != nil {
+		if experiment == nil {
+			fail(c, 503, "unavailable", nil, "PyBot experiment is unavailable.")
+			return
+		}
+		chatExperiment(c, req, input, prompt, experiment, faq)
+		return
+	}
+	if req.Model != "pybot" {
+		fail(c, 400, "invalid_value", "pybot_experiment", "Thinking models require pybot_experiment.")
 		return
 	}
 	answer := faq[faqKey(input.Prompt)]

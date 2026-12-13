@@ -70,11 +70,11 @@ func run(host string, port int, faq faqAnswers, allowedHosts []string) error {
 	}
 	w := newWorker(python)
 	defer w.close()
-	if err := w.start(ctx); err != nil {
+	if err := w.startProcess(ctx); err != nil {
 		return err
 	}
 	srv := &http.Server{
-		Handler:           router(w.reply, faq, allowedHosts...),
+		Handler:           routerWithExperiment(w.reply, w.experiment, faq, allowedHosts...),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       15 * time.Second,
 		IdleTimeout:       90 * time.Second,

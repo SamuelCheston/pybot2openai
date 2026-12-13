@@ -16,9 +16,10 @@ import (
 var workerScript string
 
 type turn struct {
-	History [][2]string `json:"history"`
-	Prompt  string      `json:"prompt"`
-	Seed    *int64      `json:"seed,omitempty"`
+	History    [][2]string `json:"history"`
+	Prompt     string      `json:"prompt"`
+	Seed       *int64      `json:"seed,omitempty"`
+	Experiment bool        `json:"experiment,omitempty"`
 }
 
 var errBusy = errors.New("PyBot is busy. Try again later.")
@@ -56,6 +57,12 @@ func (w *worker) close() {
 }
 
 func (w *worker) start(ctx context.Context) error {
+	ctx, cancel := context.WithTimeout(ctx, 120*time.Second)
+	defer cancel()
+	return w.startProcess(ctx)
+}
+
+func (w *worker) startProcess(ctx context.Context) error {
 	cmd := exec.Command(w.python, "-I", "-u", "-X", "utf8", "-c", workerScript)
 	cmd.Stderr = os.Stderr
 	in, err := cmd.StdinPipe()
@@ -71,8 +78,6 @@ func (w *worker) start(ctx context.Context) error {
 		return err
 	}
 	w.cmd, w.stdin, w.send, w.recv = cmd, in, json.NewEncoder(in), json.NewDecoder(out)
-	ctx, cancel := context.WithTimeout(ctx, 120*time.Second)
-	defer cancel()
 	return w.exchange(ctx, func() error {
 		var status struct{ Ready bool }
 		if err := w.recv.Decode(&status); err != nil {
@@ -98,30 +103,23 @@ func (w *worker) exchange(ctx context.Context, f func() error) error {
 	return err
 }
 
-func (w *worker) reply(ctx context.Context, input turn) (string, error) {
+func (w *worker) acquire(ctx context.Context) (func(), error) {
 	select {
 	case w.slots <- struct{}{}:
-		defer func() { <-w.slots }()
 	default:
-		return "", errBusy
+		return nil, errBusy
 	}
 	select {
 	case w.lock <- struct{}{}:
-		defer func() { <-w.lock }()
+		return func() { <-w.lock; <-w.slots }, nil
 	case <-ctx.Done():
-		return "", ctx.Err()
+		<-w.slots
+		return nil, ctx.Err()
 	}
-	if err := ctx.Err(); err != nil {
-		return "", err
-	}
-	if w.cmd == nil {
-		if err := w.start(ctx); err != nil {
-			return "", err
-		}
-	}
-	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
-	defer cancel()
-	var result struct{ Reply string }
+}
+
+func (w *worker) runTurn(ctx context.Context, input turn) (turnResult, error) {
+	var result turnResult
 	err := w.exchange(ctx, func() error {
 		if err := w.send.Encode(input); err != nil {
 			return err
@@ -134,5 +132,25 @@ func (w *worker) reply(ctx context.Context, input turn) (string, error) {
 		}
 		return nil
 	})
+	return result, err
+}
+
+func (w *worker) reply(ctx context.Context, input turn) (string, error) {
+	release, err := w.acquire(ctx)
+	if err != nil {
+		return "", err
+	}
+	defer release()
+	if err := ctx.Err(); err != nil {
+		return "", err
+	}
+	if w.cmd == nil {
+		if err := w.start(ctx); err != nil {
+			return "", err
+		}
+	}
+	ctx, cancel := context.WithTimeout(ctx, 60*time.Second)
+	defer cancel()
+	result, err := w.runTurn(ctx, input)
 	return result.Reply, err
 }
