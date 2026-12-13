@@ -1,0 +1,57 @@
+"""Private JSON-lines bridge. Only PyBot and its mutable memories live here."""
+
+import json
+import random
+import sys
+from contextlib import suppress
+from copy import deepcopy
+
+from cachetools import TTLCache
+
+# Keep any prints from PyBot off the protocol channel.
+output = sys.stdout
+sys.stdout = sys.stderr
+
+from bot import runtime  # noqa: E402
+
+snapshots = TTLCache(maxsize=64, ttl=300)
+
+
+def restore(history):
+    for size in range(len(history), 0, -1):
+        snapshot = snapshots.get(history[:size])
+        if snapshot is not None:
+            memory = deepcopy(snapshot)
+            break
+    else:
+        size, memory = 0, {}
+
+    # Replay the exact client replies through the pinned runtime.turn hooks.
+    # Isolate hook failures as upstream does.
+    for user, assistant in history[size:]:
+        for _, _, observe in runtime._OBSERVERS:
+            with suppress(Exception):
+                observe(user, memory)
+        for _, _, after in runtime._AFTER:
+            with suppress(Exception):
+                after(user, assistant, memory)
+        memory.setdefault("turns", []).append({"user": user, "bot": assistant, "module": None})
+    return memory
+
+
+def answer(request):
+    history = tuple(map(tuple, request["history"]))
+    prompt = request["prompt"]
+    random.seed(request.get("seed"))
+    memory = restore(history)
+    reply = runtime.reply(prompt, memory)
+    # Only a verbatim full reply can match. Edited or shortened replies miss.
+    snapshots[history + ((prompt, reply),)] = memory
+    return reply
+
+
+if not runtime._HANDLERS:
+    raise RuntimeError("PyBot handlers failed to load")
+print('{"ready":true}', file=output, flush=True)
+for line in sys.stdin:
+    print(json.dumps({"reply": answer(json.loads(line))}), file=output, flush=True)

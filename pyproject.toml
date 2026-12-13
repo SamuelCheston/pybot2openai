@@ -1,0 +1,8 @@
+[project]
+name = "pybot2openai-worker"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "cachetools>=6",
+    "pybot @ git+https://github.com/huggingface/pybot.git@7d63c7fbebb44c7e466e5c8b5c1f341ab767929e",
+]
