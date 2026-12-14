@@ -18,14 +18,24 @@ var workerScript string
 //go:embed faq.py
 var faqScript string
 
+// faqCopyEntry 是 Portal 预热后随请求下发的 FAQ 英文副本条目。index 关联原资料
+// 条目，answer 与原答逐行对应链接。
+type faqCopyEntry struct {
+	Index     int      `json:"index"`
+	Questions []string `json:"questions"`
+	Answer    string   `json:"answer"`
+}
+
 type turn struct {
 	History [][2]string `json:"history"`
 	Prompt  string      `json:"prompt"`
 	// SourcePrompt 只用于 FAQ 核对，不进入对话、记忆或候选。
 	SourcePrompt string `json:"source_prompt,omitempty"`
-	Seed         *int64 `json:"seed,omitempty"`
-	FAQ          bool   `json:"faq,omitempty"`
-	Experiment   bool   `json:"experiment,omitempty"`
+	// FAQEnglish 只用于形成译问候选；原问始终查原资料。
+	FAQEnglish []faqCopyEntry `json:"faq_english,omitempty"`
+	Seed       *int64         `json:"seed,omitempty"`
+	FAQ        bool           `json:"faq,omitempty"`
+	Experiment bool           `json:"experiment,omitempty"`
 }
 
 var errBusy = errors.New("PyBot is busy. Try again later.")

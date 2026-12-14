@@ -19,12 +19,29 @@ type turnCandidate struct {
 	Reply    string
 }
 
+// faqTrace 记录采纳的来源条目与行号；整条答案的行号为 nil。
+type faqTrace struct {
+	Entry int  `json:"entry"`
+	Line  *int `json:"line"`
+}
+
+// memoryState 是 Go 与 worker 之间的内部诊断，不进入 HTTP 契约。
+type memoryState struct {
+	Restored int  `json:"restored"`
+	Replayed int  `json:"replayed"`
+	Hit      bool `json:"hit"`
+}
+
 type turnResult struct {
 	Reply      string
 	Module     string
 	Candidates []turnCandidate
 	// SourceFAQ 是原问在同一份 FAQ 数据上的结果。
-	SourceFAQ string `json:"source_faq"`
+	SourceFAQ      string      `json:"source_faq"`
+	FAQTrace       []faqTrace  `json:"faq_trace"`
+	SourceFAQTrace []faqTrace  `json:"source_faq_trace"`
+	FAQVerified    bool        `json:"faq_verified"`
+	Memory         memoryState `json:"memory"`
 }
 
 type experimentRound struct {

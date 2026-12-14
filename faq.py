@@ -22,6 +22,7 @@ _INTENTS = {"address", "definition", "access"}
 _GENERIC = {"portal", "page", "home", "link", "url", "website", "homepage", "official", "门户", "官方", "入口"}
 _TOKEN = re.compile(r"[a-z0-9]+(?:[._-][a-z0-9]+)*|[\u3400-\u9fff]+")
 _CLAUSE = re.compile(r"[。！？；;!?\n]+|(?i:\s+(?:and then|and also|then)\s+)")
+_LINK = re.compile(r"https?://[^\s<>()\[\]{}\"'`]+")
 
 
 def _terms(text):
@@ -39,14 +40,27 @@ def _terms(text):
     return terms
 
 
+def _key(question):
+    """规范化问法，用于识别同名问法。"""
+    text = question.strip().rstrip("?!。？！.").strip()
+    return " ".join(text.split()).lower()
+
+
+def _links(line):
+    return sorted(_LINK.findall(line))
+
+
 class PortalFAQ:
-    def __init__(self, entries):
+    def __init__(self, entries, indices=None):
+        if indices is None:
+            indices = range(len(entries))
+        # 每条记录保留来源条目序号，供原问与译问按条目和行号核对。
         self.entries = [
-            (answer, [terms for question in questions if (terms := _terms(question))])
-            for questions, answer in entries
+            (index, answer, [terms for question in questions if (terms := _terms(question))])
+            for index, (questions, answer) in zip(indices, entries)
         ]
         frequencies = Counter()
-        for _, variants in self.entries:
+        for _, _, variants in self.entries:
             frequencies.update(set().union(*variants))
         self.weights = {
             term: 1 + math.log((len(self.entries) + 1) / (count + 1))
@@ -66,7 +80,7 @@ class PortalFAQ:
         scores = {}
         matched = {}
         query_weight = self._weight(query)
-        for answer, variants in self.entries:
+        for index, answer, variants in self.entries:
             for variant in variants:
                 shared = query & variant
                 if not shared - _INTENTS:
@@ -77,7 +91,7 @@ class PortalFAQ:
                 score = 2 * overlap / (query_weight + self._weight(variant))
                 if score > scores.get(answer, 0):
                     scores[answer] = score
-                    matched[answer] = variant
+                    matched[answer] = (variant, index)
         ranked = sorted(scores, key=scores.get, reverse=True)
         if not ranked or scores[ranked[0]] < 0.72:
             return None
@@ -85,12 +99,13 @@ class PortalFAQ:
             return None
         return ranked[0], matched[ranked[0]]
 
-    def _answer(self, question):
+    def _resolve(self, question):
+        """返回 (正文, 来源条目, 采纳行号)；整条答案的行号为 None。"""
         query = _terms(question)
         found = self._retrieve(query)
         if found is None:
             return None
-        evidence, variant = found
+        evidence, (variant, index) = found
         # Refuse to answer a different subject with a generic entry.
         subject = query - _INTENTS - _GENERIC
         if subject - variant - _terms(evidence):
@@ -98,31 +113,111 @@ class PortalFAQ:
         # For a specific link, use the relevant labeled line in a directory of
         # links. Keep the source passage intact if it has no clear single line.
         if "address" in query or "access" in query:
-            lines = [line for line in evidence.splitlines() if re.search(r"https?://", line)]
-            if len(lines) > 1:
+            numbered = [
+                (number, line)
+                for number, line in enumerate(evidence.splitlines())
+                if re.search(r"https?://", line)
+            ]
+            if len(numbered) > 1:
                 subject = query - _INTENTS
-                ranked = sorted(lines, key=lambda line: self._weight(subject & _terms(line)), reverse=True)
-                first, second = ranked[:2]
+                ranked = sorted(numbered, key=lambda item: self._weight(subject & _terms(item[1])), reverse=True)
+                (first_number, first), (_, second) = ranked[:2]
                 if self._weight(subject & _terms(first)) > self._weight(subject & _terms(second)):
-                    return first
-        return evidence
+                    return first, index, first_number
+        return evidence, index, None
 
-    def respond(self, text, memory):
+    def resolve(self, text, memory):
+        """返回 (回答, 采纳范围) 或 None。采纳范围按子问顺序记录条目与行号。"""
         if not memory.get(FAQ_ENABLED):
             return None
         questions = [part.strip() for part in _CLAUSE.split(text) if part.strip()]
         if not questions:
             return None
-        answers = [self._answer(question) for question in questions]
-        if all(answers):
-            return "\n\n".join(dict.fromkeys(answers))
+        resolved = [self._resolve(question) for question in questions]
+        if not all(resolved):
+            return None
+        seen = {}
+        for answer, index, line in resolved:
+            seen.setdefault(answer, (index, line))
+        return "\n\n".join(seen), [{"entry": index, "line": line} for index, line in seen.values()]
+
+    def respond(self, text, memory):
+        resolved = self.resolve(text, memory)
+        return resolved[0] if resolved else None
+
+
+def english_copy(entries, copy):
+    """校验并装载 Portal 下发的 FAQ 英文副本。
+
+    副本只替换能按来源条目和行号精确对应的条目，其余条目沿用原资料。机器译出的
+    问法与其他条目的人工问法同名时一律丢弃，不覆盖人工条目。
+    """
+    if not copy or not entries:
+        return None
+    human = {}
+    for index, entry in enumerate(entries):
+        for question in entry["questions"]:
+            human.setdefault(_key(question), index)
+    owners = {}
+    replaced = {}
+    for item in copy:
+        if not isinstance(item, dict):
+            continue
+        index = item.get("index")
+        questions = item.get("questions")
+        answer = item.get("answer")
+        if isinstance(index, bool) or not isinstance(index, int) or not 0 <= index < len(entries):
+            continue
+        if index in replaced:
+            continue
+        if not isinstance(questions, list) or not isinstance(answer, str) or not answer.strip():
+            continue
+        original = entries[index]["answer"]
+        # 按来源条目和行号关联原答，并保留链接对应关系。
+        if [_links(line) for line in answer.splitlines()] != [_links(line) for line in original.splitlines()]:
+            continue
+        kept = []
+        for question in questions:
+            if not isinstance(question, str) or not question.strip():
+                continue
+            key = _key(question)
+            if not key or key in owners:
+                continue
+            # 机器译出的同名问法不能覆盖其他条目的人工问法。
+            if human.get(key, index) != index:
+                continue
+            owners[key] = index
+            kept.append(question)
+        if not kept:
+            continue
+        replaced[index] = (kept, answer)
+    if not replaced:
+        return None
+    prepared = [
+        (index, replaced[index][0], replaced[index][1]) if index in replaced
+        else (index, entry["questions"], entry["answer"])
+        for index, entry in enumerate(entries)
+    ]
+    return PortalFAQ(
+        [(questions, answer) for _, questions, answer in prepared],
+        [index for index, _, _ in prepared],
+    )
 
 
 def install_faq(runtime, entries):
     if not entries:
         return None
     faq = PortalFAQ(entries)
-    runtime._HANDLERS.insert(0, (FAQ_MODULE, FAQ_PRIORITY, faq.respond))
+    # 请求级英文副本与采纳范围。worker 每次只处理一个请求，结束后复位。
+    active = {"faq": None, "trace": None}
+    faq.active = active
+
+    def respond(text, memory):
+        resolved = (active["faq"] or faq).resolve(text, memory)
+        active["trace"] = resolved[1] if resolved else None
+        return resolved[0] if resolved else None
+
+    runtime._HANDLERS.insert(0, (FAQ_MODULE, FAQ_PRIORITY, respond))
     native_choose = runtime._ARBITER
 
     def choose(text, memory, candidates):

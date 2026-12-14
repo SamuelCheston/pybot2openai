@@ -92,7 +92,12 @@
           "pybot_mode": {"enum": ["chat", "faq", null], "description": "Hybrid routing. chat answers with PyBot rules and no FAQ or tools; faq answers only with an adopted FAQ reply that covers the whole request and otherwise returns escalate_model. Mutually exclusive with pybot_experiment and shared by pybot, pybot-thinking and pybot-deep-thinking."},
           "pybot_translation": {"type": "object", "additionalProperties": false, "required": ["target"], "description": "Portal's translated working question. Only valid with pybot_mode faq. The source question is checked against the same FAQ data and never enters the conversation, memory or candidates.", "properties": {
             "target": {"enum": ["zh", "en"], "description": "Final answer language. The caller decides whether the returned body still needs translating."},
-            "source_question": {"type": "string", "minLength": 1, "maxLength": 8192, "description": "Untranslated task behind a translated working question. Used only to verify the adopted FAQ entry."}
+            "source_question": {"type": "string", "minLength": 1, "maxLength": 8192, "description": "Untranslated task behind a translated working question. Used only to verify the adopted FAQ entry."},
+            "faq": {"type": "array", "maxItems": 1024, "description": "Portal's prewarmed English copy of the loaded FAQ data. It only forms candidates for the working question; the original data stays the reference and keeps serving every other client. Entries that cannot be matched to a source entry line by line are ignored.", "items": {"type": "object", "additionalProperties": false, "required": ["index", "questions", "answer"], "properties": {
+              "index": {"type": "integer", "minimum": 0, "description": "Position of the source entry in the loaded FAQ data."},
+              "questions": {"type": "array", "minItems": 1, "maxItems": 64, "items": {"type": "string", "minLength": 1, "maxLength": 8192}, "description": "English phrasings for this entry. Machine-translated phrasings never replace a human phrasing of another entry."},
+              "answer": {"type": "string", "minLength": 1, "maxLength": 20000, "description": "English answer with the same lines and links as the source answer."}
+            }}}
           }},
           "messages": {
             "type": "array", "minItems": 1, "maxItems": 129,

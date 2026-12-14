@@ -18,6 +18,7 @@ snapshots = TTLCache(maxsize=64, ttl=300)
 
 
 def restore(history):
+    """返回 (记忆, 命中快照的历史长度)。未命中时长度为 0，按原文重放全部历史。"""
     for size in range(len(history), 0, -1):
         snapshot = snapshots.get(history[:size])
         if snapshot is not None:
@@ -36,23 +37,38 @@ def restore(history):
             with suppress(Exception):
                 after(user, assistant, memory)
         memory.setdefault("turns", []).append({"user": user, "bot": assistant, "module": None})
-    return memory
+    return memory, size
 
 
 def answer(request):
     history = tuple(map(tuple, request["history"]))
     prompt = request["prompt"]
     random.seed(request.get("seed"))
-    memory = restore(history)
+    memory, restored = restore(history)
     memory[FAQ_ENABLED] = request.get("faq", False)
+    # Portal 下发的英文副本只用于形成候选，原问始终查原资料。
+    copy = english_copy(entries, request.get("faq_english")) if faq is not None else None
+    if faq is not None:
+        faq.active["faq"] = copy
+        faq.active["trace"] = None
     result = runtime.turn(prompt, memory)
     memory.pop(FAQ_ENABLED, None)
     reply = result["reply"]
+    if faq is not None:
+        result["faq_trace"] = faq.active["trace"] if result.get("module") == FAQ_MODULE else []
+        faq.active["faq"] = None
+        faq.active["trace"] = None
     # The untranslated task is checked against the same FAQ data. It never
-    # reaches the conversation, the memory or the candidates.
-    source = request.get("source_prompt")
+    # reaches the conversation, the memory or the candidates. Without a
+    # translated question the working question itself is the original.
+    source = request.get("source_prompt") or (prompt if copy is not None else "")
+    result["faq_verified"] = bool(source)
     if source:
-        result["source_faq"] = (faq.respond(source, {FAQ_ENABLED: True}) or "") if faq is not None else ""
+        resolved = faq.resolve(source, {FAQ_ENABLED: True}) if faq is not None else None
+        result["source_faq"] = resolved[0] if resolved else ""
+        result["source_faq_trace"] = resolved[1] if resolved else []
+    # 内部诊断：命中快照的历史长度与重放轮数，不进入 HTTP 契约。
+    result["memory"] = {"restored": restored, "replayed": len(history) - restored, "hit": restored > 0}
     # Only a verbatim full reply can match. Edited or shortened replies miss.
     snapshots[history + ((prompt, reply),)] = memory
     if not request.get("experiment"):

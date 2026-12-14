@@ -118,7 +118,7 @@ func (w *worker) hybrid(ctx context.Context, input turn, limit int, mode string,
 			Candidates: candidateReplies(answer), Selected: selectedCandidate(answer),
 		})
 		if mode == hybridFAQ {
-			if adopted, ok := adoptFAQ(answer, input.SourcePrompt); ok {
+			if adopted, ok := adoptFAQ(answer, answer.FAQVerified); ok {
 				faqAnswers[adopted] = true
 			}
 		}
@@ -153,22 +153,22 @@ func (w *worker) hybrid(ctx context.Context, input turn, limit int, mode string,
 	return hybridResult{Answer: final}, nil
 }
 
-// adoptFAQ 按原问核对译问采用的 FAQ 答案。原问与译问指向不同条目或链接时拒绝
-// 该候选；仅译问命中而原问无法核实覆盖范围时同样不采用；原问完整命中而译问
-// 无结果时保留原问的人工答案。
-func adoptFAQ(answer turnResult, source string) (string, bool) {
+// adoptFAQ 按原问核对译问采用的 FAQ 答案。只有来源条目、行号和实际采纳范围都能
+// 精确对应时才复用人工原答；指向不同条目或不同链接、仅译问命中而原问无法核实
+// 覆盖范围时都不采用；原问完整命中而译问无结果时保留原问的人工原答。
+func adoptFAQ(answer turnResult, verify bool) (string, bool) {
 	translated := ""
 	if answer.Module == faqModule {
 		translated = strings.TrimSpace(answer.Reply)
 	}
-	original := strings.TrimSpace(answer.SourceFAQ)
-	if source == "" {
+	if !verify {
 		return translated, translated != ""
 	}
+	original := strings.TrimSpace(answer.SourceFAQ)
 	switch {
 	case original != "" && translated != "":
-		if original == translated {
-			return translated, true
+		if sameFAQTrace(answer.SourceFAQTrace, answer.FAQTrace) {
+			return original, true
 		}
 		return "", false
 	case original != "":
@@ -176,6 +176,23 @@ func adoptFAQ(answer turnResult, source string) (string, bool) {
 	default:
 		return "", false
 	}
+}
+
+// sameFAQTrace 要求两次命中按顺序采纳同一批来源条目和同一批行号。
+func sameFAQTrace(original, translated []faqTrace) bool {
+	if len(original) == 0 || len(original) != len(translated) {
+		return false
+	}
+	for index := range original {
+		if original[index].Entry != translated[index].Entry {
+			return false
+		}
+		left, right := original[index].Line, translated[index].Line
+		if (left == nil) != (right == nil) || left != nil && *left != *right {
+			return false
+		}
+	}
+	return true
 }
 
 func candidateReplies(answer turnResult) []string {
@@ -216,6 +233,7 @@ func chatHybrid(c *gin.Context, req chatRequest, input turn, promptTokens int, g
 	input.FAQ = mode == hybridFAQ
 	if req.Translation != nil {
 		input.SourcePrompt = req.Translation.SourceQuestion
+		input.FAQEnglish = req.Translation.FAQ
 	}
 	limit := experimentRounds(req.Model)
 	result := gin.H{"id": "chatcmpl-" + uuid.NewString(), "created": time.Now().Unix(), "model": req.Model}

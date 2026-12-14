@@ -43,8 +43,9 @@ type experimentOptions struct {
 }
 
 type translationOptions struct {
-	Target         string `json:"target"`
-	SourceQuestion string `json:"source_question"`
+	Target         string         `json:"target"`
+	SourceQuestion string         `json:"source_question"`
+	FAQ            []faqCopyEntry `json:"faq"`
 }
 
 type chatRequest struct {

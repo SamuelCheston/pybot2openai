@@ -86,31 +86,63 @@ func TestHybridFAQVerifiesTheSourceQuestion(t *testing.T) {
 	handler := routerWithHybrid(nil, nil, answer)
 	const tool = `"tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}],"tool_choice":"auto"`
 
-	response := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪"},`+tool+`}`)
+	response := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪","faq":[{"index":0,"questions":["Where is the website"],"answer":"Portal home: https://samuelcheston.com"}]},`+tool+`}`)
 	require.Equal(t, 200, response.Code, response.Body.String())
 	require.Equal(t, "官网在哪", seen.SourcePrompt)
 	require.True(t, seen.FAQ)
 	require.Equal(t, "Where is the website", seen.Prompt)
+	require.Equal(t, []faqCopyEntry{{Index: 0, Questions: []string{"Where is the website"}, Answer: "Portal home: https://samuelcheston.com"}}, seen.FAQEnglish)
 
 	require.Equal(t, 400, post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"chat","pybot_translation":{"target":"zh"},`+tool+`}`).Code)
 }
 
 func TestAdoptFAQVerifiesTheSourceQuestion(t *testing.T) {
+	line := func(value int) *int { return &value }
 	for _, tc := range []struct {
-		name         string
-		answer       turnResult
-		source, want string
-		adopt        bool
+		name   string
+		answer turnResult
+		want   string
+		adopt  bool
 	}{
-		{"no source question", turnResult{Module: faqModule, Reply: "A"}, "", "A", true},
-		{"no source question, no hit", turnResult{Module: "greeting", Reply: "hi"}, "", "", false},
-		{"both hit the same entry", turnResult{Module: faqModule, Reply: "A", SourceFAQ: "A"}, "官网在哪", "A", true},
-		{"different entries", turnResult{Module: faqModule, Reply: "A", SourceFAQ: "B"}, "官网在哪", "", false},
-		{"source question only", turnResult{Module: "greeting", Reply: "hi", SourceFAQ: "B"}, "官网在哪", "B", true},
-		{"translated question only", turnResult{Module: faqModule, Reply: "A"}, "官网在哪", "", false},
+		{"no verification", turnResult{Module: faqModule, Reply: "A"}, "A", true},
+		{"no verification, no hit", turnResult{Module: "greeting", Reply: "hi"}, "", false},
+		{
+			"same entry and line",
+			turnResult{Module: faqModule, Reply: "A", FAQVerified: true, SourceFAQ: "B",
+				FAQTrace: []faqTrace{{Entry: 0, Line: line(1)}}, SourceFAQTrace: []faqTrace{{Entry: 0, Line: line(1)}}},
+			"B", true,
+		},
+		{
+			"different entries",
+			turnResult{Module: faqModule, Reply: "A", FAQVerified: true, SourceFAQ: "B",
+				FAQTrace: []faqTrace{{Entry: 0}}, SourceFAQTrace: []faqTrace{{Entry: 1}}},
+			"", false,
+		},
+		{
+			"different links",
+			turnResult{Module: faqModule, Reply: "A", FAQVerified: true, SourceFAQ: "B",
+				FAQTrace: []faqTrace{{Entry: 0, Line: line(0)}}, SourceFAQTrace: []faqTrace{{Entry: 0, Line: line(1)}}},
+			"", false,
+		},
+		{
+			"whole answer against one line",
+			turnResult{Module: faqModule, Reply: "A", FAQVerified: true, SourceFAQ: "B",
+				FAQTrace: []faqTrace{{Entry: 0}}, SourceFAQTrace: []faqTrace{{Entry: 0, Line: line(0)}}},
+			"", false,
+		},
+		{
+			"source question only",
+			turnResult{Module: "greeting", Reply: "hi", FAQVerified: true, SourceFAQ: "B", SourceFAQTrace: []faqTrace{{Entry: 0}}},
+			"B", true,
+		},
+		{
+			"translated question only",
+			turnResult{Module: faqModule, Reply: "A", FAQVerified: true, FAQTrace: []faqTrace{{Entry: 0}}},
+			"", false,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			adopted, ok := adoptFAQ(tc.answer, tc.source)
+			adopted, ok := adoptFAQ(tc.answer, tc.answer.FAQVerified)
 			require.Equal(t, tc.adopt, ok)
 			require.Equal(t, tc.want, adopted)
 		})
@@ -215,4 +247,96 @@ func TestHybridFAQWithRealPyBot(t *testing.T) {
 	sourceOnly := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Hello there"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪"},`+tool+`}`)
 	require.Equal(t, 200, sourceOnly.Code, sourceOnly.Body.String())
 	require.Contains(t, sourceOnly.Body.String(), "samuelcheston.com")
+}
+
+func TestHybridFAQUsesTheEnglishCopy(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires Python and PyBot")
+	}
+	w := newWorker(".venv/bin/python")
+	defer w.close()
+	file := filepath.Join(t.TempDir(), "faq.json")
+	require.NoError(t, os.WriteFile(file, []byte(`[
+		{"questions":["官网在哪"],"answer":"门户主页：https://samuelcheston.com"},
+		{"questions":["Vicar 支持哪些平台"],"answer":"Vicar 目前支持 QQ、Telegram、Discord 三个平台。"}
+	]`), 0o600))
+	faq, err := loadFAQ(file)
+	require.NoError(t, err)
+	w.faq = faq
+	require.NoError(t, w.start(t.Context()))
+	handler := routerWithHybrid(w.reply, w.experiment, w.hybrid)
+	const tool = `"tools":[{"type":"function","function":{"name":"escalate_model","parameters":{"type":"object","properties":{},"additionalProperties":false}}}],"tool_choice":"auto"`
+	const copy = `"faq":[{"index":0,"questions":["Where is the website"],"answer":"Portal home: https://samuelcheston.com"}]`
+
+	// 副本按条目和行号关联原答，命中时交付人工原答；逐轮内容保持原样。
+	adopted := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪",`+copy+`},`+tool+`}`)
+	require.Equal(t, 200, adopted.Code, adopted.Body.String())
+	var verified struct {
+		Choices []struct {
+			Message struct {
+				Content string `json:"content"`
+				Rounds  []struct {
+					Reply string `json:"reply"`
+				} `json:"pybot_rounds"`
+			}
+		}
+	}
+	require.NoError(t, json.Unmarshal(adopted.Body.Bytes(), &verified))
+	require.Equal(t, "门户主页：https://samuelcheston.com", verified.Choices[0].Message.Content)
+	require.Contains(t, verified.Choices[0].Message.Rounds[0].Reply, "Portal home")
+
+	// 链接对应关系不一致的条目不进入副本，译问与原问指向不同条目时拒绝该候选。
+	broken := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Where is the website"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"Vicar 支持哪些平台","faq":[{"index":0,"questions":["Where is the website"],"answer":"Portal home: https://example.com"}]},`+tool+`}`)
+	require.Equal(t, 200, broken.Code, broken.Body.String())
+	require.Contains(t, broken.Body.String(), `"name":"escalate_model"`)
+	require.NotContains(t, broken.Body.String(), "Telegram")
+
+	// 机器译出的同名问法不能覆盖其他条目的人工问法。
+	collide := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"Vicar 支持哪些平台"}],"pybot_mode":"faq","pybot_translation":{"target":"zh","source_question":"官网在哪","faq":[{"index":0,"questions":["Vicar 支持哪些平台"],"answer":"Portal home: https://samuelcheston.com"}]},`+tool+`}`)
+	require.Equal(t, 200, collide.Code, collide.Body.String())
+	require.Contains(t, collide.Body.String(), `"name":"escalate_model"`)
+
+	// 独立客户端不带 pybot_translation 时继续使用原数据。
+	independent := post(handler, `{"model":"pybot","messages":[{"role":"user","content":"官网在哪"}],"pybot_mode":"faq",`+tool+`}`)
+	require.Equal(t, 200, independent.Code, independent.Body.String())
+	require.Contains(t, independent.Body.String(), "门户主页")
+}
+
+func TestMemorySnapshotAndColdRecovery(t *testing.T) {
+	if testing.Short() {
+		t.Skip("requires Python and PyBot")
+	}
+	w := newWorker(".venv/bin/python")
+	defer w.close()
+	require.NoError(t, w.start(t.Context()))
+
+	first, err := w.reply(t.Context(), turn{History: [][2]string{}, Prompt: "Hi, I'm Sam"})
+	require.NoError(t, err)
+	require.False(t, first.Memory.Hit)
+
+	history := [][2]string{{"Hi, I'm Sam", first.Reply}}
+	second, err := w.reply(t.Context(), turn{History: history, Prompt: "What's my name?"})
+	require.NoError(t, err)
+	require.True(t, second.Memory.Hit)
+	require.Equal(t, 1, second.Memory.Restored)
+	require.Equal(t, 0, second.Memory.Replayed)
+	require.Contains(t, second.Reply, "Sam")
+
+	// 回译后再译英会改变历史文本，快照不再命中，只能按原文重放。
+	edited := [][2]string{{"Hi, I'm Sam", first.Reply + " "}, {"What's my name?", second.Reply}}
+	third, err := w.reply(t.Context(), turn{History: edited, Prompt: "Thanks"})
+	require.NoError(t, err)
+	require.False(t, third.Memory.Hit)
+	require.Equal(t, 0, third.Memory.Restored)
+	require.Equal(t, 2, third.Memory.Replayed)
+
+	// 冷恢复：进程重建后没有快照，仍按原文重放并记住名字。
+	w.close()
+	require.NoError(t, w.start(t.Context()))
+	cold, err := w.reply(t.Context(), turn{History: history, Prompt: "What's my name?"})
+	require.NoError(t, err)
+	require.False(t, cold.Memory.Hit)
+	require.Equal(t, 0, cold.Memory.Restored)
+	require.Equal(t, 1, cold.Memory.Replayed)
+	require.Contains(t, cold.Reply, "Sam")
 }

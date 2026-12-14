@@ -35,6 +35,8 @@ func TestInvalid(t *testing.T) {
 		`"response_format":{"type":"json_object"}`, `"temperature":3`, `"messages":[]`,
 		`"pybot_translation":{"target":"zh"}`, `"pybot_translation":{"target":"fr"}`, `"pybot_translation":{}`,
 		`"pybot_translation":{"target":"zh","source_question":""}`, `"pybot_translation":{"target":"zh","extra":1}`,
+		`"pybot_mode":"faq","pybot_translation":{"target":"zh","faq":[{"index":0}]}`,
+		`"pybot_mode":"faq","pybot_translation":{"target":"zh","faq":[{"index":0,"questions":["a"],"answer":"b","extra":1}]}`,
 		`"messages":[{"role":"user","content":" "}] `, `"messages":[{"role":"assistant","content":"hi"}]`,
 		`"messages":[{"role":"user","content":[{"type":"image_url","image_url":{"url":"x"}}]}]`,
 	} {
